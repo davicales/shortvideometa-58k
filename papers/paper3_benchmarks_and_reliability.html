@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Empirical Baselines, Hash Attack Robustness, and Fail-Closed Operational Reliability for Short-Form Video AI Pipelines</title>
+<style>
+@page {
+  size: A4;
+  margin: 17mm 16mm 17mm 16mm;
+  @bottom-center {
+    content: "Baselines, Robustness & Reliability  |  Open Research Preprint (v1.1, Dec 2026)  |  Page " counter(page) " of " counter(pages);
+    font-family: Georgia, serif; font-size: 7.4pt; color: #555;
+  }
+}
+* { box-sizing: border-box; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 9.4pt; line-height: 1.43; color: #16181d; margin: 0; }
+.title-block { border-bottom: 2px solid #1e3a5f; padding-bottom: 10px; margin-bottom: 12px; text-align: center; }
+.badge { display: inline-block; font-family: 'Segoe UI', Arial, sans-serif; font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; background: #edf3f9; color: #1e3a5f; border: 1px solid #bfd2e6; padding: 2px 8px; border-radius: 3px; margin-bottom: 6px; }
+h1.paper-title { font-size: 14.9pt; line-height: 1.22; margin: 4px 0 6px; color: #0f2540; }
+.authors { font-size: 9.8pt; font-weight: bold; margin: 2px 0; }
+.affiliation { font-size: 8.4pt; font-style: italic; color: #4b5563; margin: 0 0 3px; }
+.meta-line { font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.6pt; color: #555; }
+.abstract-box { background: #f6f8fb; border-left: 3.5px solid #1e3a5f; padding: 9px 13px; margin: 10px 0 12px; font-size: 8.85pt; }
+.abstract-box .label { font-family: 'Segoe UI', Arial, sans-serif; text-transform: uppercase; font-size: 7.6pt; letter-spacing: .06em; color: #1e3a5f; font-weight: 700; display: block; margin-bottom: 2px; }
+h2 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.8pt; color: #0f2540; border-bottom: 0.8px solid #d1d5db; padding-bottom: 2px; margin: 12px 0 5px; page-break-after: avoid; }
+h3 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.2pt; color: #1e3a5f; margin: 8px 0 3px; page-break-after: avoid; }
+p { margin: 0 0 6px; text-align: justify; }
+ul, ol { margin: 2px 0 7px; padding-left: 18px; }
+li { margin-bottom: 2.5px; text-align: justify; }
+code { font-family: Consolas, monospace; font-size: 8.0pt; background: #f1f5f9; padding: 1px 3px; border-radius: 2px; }
+table { width: 100%; border-collapse: collapse; margin: 7px 0 9px; font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.8pt; page-break-inside: avoid; }
+th { background: #1e3a5f; color: #fff; font-weight: 600; text-align: left; padding: 4px 6px; border: 0.6px solid #1e3a5f; }
+td { padding: 3.5px 6px; border: 0.6px solid #d1d5db; vertical-align: top; }
+tr:nth-child(even) td { background: #f9fafb; }
+figure { margin: 8px 0 10px; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; height: auto; border: 0.6px solid #e5e7eb; }
+figcaption { font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.7pt; color: #374151; text-align: left; margin-top: 3px; line-height: 1.32; }
+.callout { background: #fff8eb; border-left: 3px solid #d97706; padding: 6px 10px; font-size: 8.5pt; margin: 7px 0 9px; }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <div class="badge">Empirical Benchmark &amp; Systems Technical Report &bull; CC-BY-4.0 / MIT</div>
+  <h1 class="paper-title">Empirical Baselines, Hash Attack Robustness, and Fail-Closed Operational Reliability for Short-Form Video AI Pipelines</h1>
+  <div class="authors">Hieu Nguyen<sup>1</sup></div>
+  <div class="affiliation"><sup>1</sup>Independent Researcher &nbsp;|&nbsp; ORCID: <code>0009-0002-1370-0658</code> &nbsp;|&nbsp; GitHub: <code>davicales</code> &nbsp;|&nbsp; Hugging Face: <code>cetha</code></div>
+  <div class="meta-line">Version 1.1 &bull; December 27, 2026 &bull; Concept DOI: <a href="https://doi.org/10.5281/zenodo.25677567"><code>10.5281/zenodo.25677567</code></a> &bull; Companion CLI: <code>short-video-provenance-kit v0.2.0</code></div>
+</div>
+
+<div class="abstract-box">
+  <span class="label">Abstract</span>
+  Building on <em>ShortVideoMeta-58K</em> and our cross-platform wrapper taxonomy study (DOI: <code>10.5281/zenodo.25677568</code>), we report three reproducible experiments evaluating classification baselines, perceptual hash attack robustness, and real-world operational reliability of multimodal AI curation pipelines: (1) <strong>Overlay salvageability (5-fold stratified CV, <em>N</em> = 58,714):</strong> metadata without OCR geometry achieves Macro-F1 <strong>0.5656</strong> (<code>HistGB</code>) vs. 0.2125 dummy, while adding four compact OCR bounding-box statistics lifts <code>LogReg</code> to <strong>0.8569</strong> and <code>HistGB</code> to <strong>0.9745</strong> (balanced accuracy 0.9724); (2) <strong>Perceptual hash perturbation suite (<em>n</em> = 200 frames &times; 6 attacks):</strong> standard <code>dHash</code>, <code>aHash</code>, and DCT <code>pHash</code> collapse under horizontal mirror flips (ROC-AUC 0.443&ndash;0.532; Recall@FPR=1% <strong>0.0&ndash;4.5%</strong>), whereas dual-orientation <code>dHash_flip</code> and <code>pHash_flip</code> restore <strong>ROC-AUC 1.000</strong> and <strong>100% recall</strong> with zero-bit median error; and (3) <strong>Operational reliability audit:</strong> across <strong>669 real multimodal/LLM gateway calls</strong>, 70.1% succeeded (median latency 34.15 s, p90 98.72 s), 20.8% errored (median failure wait <strong>150.57 s</strong>), and 6.9% were blocked by safety guards; across <strong>3,426 browser-automation tasks</strong> (66.4% success) and <strong>518 fail-closed preflight events</strong>, deterministic gating intercepted <strong>62 invalid runs (12.0%)</strong> before external dispatch. We also release an empty 200-sample stratified human-validation template for independent double-blind annotation.
+</div>
+
+<h2>1. Experiment A: Overlay Salvageability Baselines &amp; Ablation</h2>
+<p>Using <code>datasets/shortvideometa_58k_clips.parquet</code> (<em>N</em> = 58,714 clips: <code>clean_none</code> 27,468, <code>salvageable</code> 18,871, <code>fatal_discard</code> 12,375), we run 5-fold stratified cross-validation comparing <code>DummyClassifier</code>, standardized <code>LogisticRegression</code>, and <code>HistGradientBoostingClassifier</code> across two feature sets: <em>No OCR Geom</em> (duration, orientation, cropped flag, color tone, brightness, motion intensity) and <em>+ OCR Geom</em> (adding <code>watermark_box_count</code>, <code>watermark_area_frac</code>, <code>watermark_mean_score</code>, <code>watermark_mean_center_y</code>).</p>
+
+<table>
+  <thead>
+    <tr><th>Model &amp; Feature Regime</th><th>#Feats</th><th>Macro-F1 (&plusmn;SD)</th><th>Balanced Acc.</th><th>Accuracy</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dummy (Most Frequent)</td><td>6</td><td>0.2125 &plusmn; 0.0000</td><td>0.3333</td><td>0.4678</td></tr>
+    <tr><td>LogReg (No OCR Geom)</td><td>6</td><td>0.4931 &plusmn; 0.0014</td><td>0.5645</td><td>0.6644</td></tr>
+    <tr><td>HistGB (No OCR Geom)</td><td>6</td><td>0.5656 &plusmn; 0.0047</td><td>0.5971</td><td>0.6796</td></tr>
+    <tr><td>LogReg (+ OCR Geom)</td><td>10</td><td>0.8569 &plusmn; 0.0018</td><td>0.8524</td><td>0.8871</td></tr>
+    <tr><td><strong>HistGB (+ OCR Geom)</strong></td><td>10</td><td><strong>0.9745 &plusmn; 0.0011</strong></td><td><strong>0.9724</strong></td><td><strong>0.9787</strong></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Transparency note:</strong> Because OCR bounding-box coordinates directly inform the operational triage rule, the <code>+ OCR Geom</code> result (Macro-F1 0.9745) measures how faithfully a compact gradient-boosted model approximates the multi-region spatial policy, whereas the <code>No OCR Geom</code> ablation (0.5656) isolates predictive signal carried purely by clip pacing and appearance metadata. To support future human-verified evaluation, we publish an <em>empty</em> stratified template <code>datasets/human_validation_template_200.csv</code> (66 clean, 67 salvageable, 67 fatal) for dual-annotator Cohen's &kappa; labeling.</p>
+
+<figure>
+  <img src="../figures/fig7_baseline_salvageability_ablation.png" alt="Salvageability Baselines and OCR-Geometry Ablation">
+  <figcaption><strong>Figure 1.</strong> Five-fold stratified CV performance across <em>N</em> = 58,714 clips comparing non-spatial clip metadata against adding four OCR bounding-box geometry features.</figcaption>
+</figure>
+
+<h2>2. Experiment B: Perceptual Hash Robustness Under Six Attack Families</h2>
+<p>To isolate single-factor failure modes beyond our observational 353-fingerprint corpus, we construct <strong>200 deterministic structured RGB frames</strong> (180&times;240 asymmetric gradients, low-frequency waves, and geometric occluders) and evaluate five 64-bit hashers—<code>dHash</code>, <code>dHash_flip</code>, <code>aHash</code>, DCT <code>pHash</code>, and <code>pHash_flip</code>—against 200 matched attacks and 200 random non-matching pairs.</p>
+
+<table>
+  <thead>
+    <tr><th>Hasher</th><th>Mirror Flip AUC / Rec@1%</th><th>Brightness 1.3&times; AUC</th><th>JPEG q=25 AUC</th><th>Crop 10% Med. Dist / AUC</th><th>Blur r=2 AUC</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>dHash</code></td><td>0.4464 / 3.0% (med 32.0)</td><td>1.0000</td><td>1.0000</td><td>6.0 / 0.9996</td><td>1.0000</td></tr>
+    <tr><td><strong><code>dHash_flip</code></strong></td><td><strong>1.0000 / 100.0% (med 0.0)</strong></td><td>1.0000</td><td>1.0000</td><td>6.0 / 0.9994</td><td>1.0000</td></tr>
+    <tr><td><code>aHash</code></td><td>0.5319 / 4.5% (med 30.0)</td><td>1.0000</td><td>1.0000</td><td>4.0 / 0.9995</td><td>1.0000</td></tr>
+    <tr><td><code>pHash</code></td><td>0.4427 / 0.0% (med 32.0)</td><td>1.0000</td><td>1.0000</td><td>10.0 / 0.9997</td><td>1.0000</td></tr>
+    <tr><td><strong><code>pHash_flip</code></strong></td><td><strong>1.0000 / 100.0% (med 0.0)</strong></td><td>1.0000</td><td>1.0000</td><td>10.0 / 0.9997</td><td>1.0000</td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="../figures/fig8_hash_robustness_benchmark.png" alt="Hash Robustness Heatmap">
+  <figcaption><strong>Figure 2.</strong> (a) ROC-AUC and (b) median positive Hamming distance (bits/64) across 5 perceptual hashers and 6 perturbation families (<em>n</em> = 200 pairs each). Unflipped hashes fail completely on horizontal mirror flips; dual-orientation indexing restores 1.000 AUC with only 1&ndash;3 bits shift in the negative-pair median.</figcaption>
+</figure>
+
+<h2>3. Experiment C: Operational Reliability of Agentic &amp; Browser-Mediated Pipelines</h2>
+<p>We aggregate strictly anonymized execution logs (zero prompts, credentials, channel IDs, or payloads) across three production subsystems:</p>
+<ul>
+  <li><strong>Multimodal/LLM Web-Gateway Calls (<em>N</em> = 669):</strong> <code>success</code> 469 (70.1%), <code>error</code> 139 (20.8%), <code>blocked</code> 46 (6.9%), <code>model_unavailable</code> 12 (1.8%), <code>auth_required</code> 2 (0.3%), <code>quota_exhausted</code> 1 (0.1%). Successful calls exhibit median latency <strong>34.15 s</strong> (p90 = <strong>98.72 s</strong>), whereas failed calls waste a median <strong>150.57 s</strong>—demonstrating that fast fail-closed timeouts and circuit breakers yield high wall-clock savings. Response cache hit rate was 1.35% across diverse tasks.</li>
+  <li><strong>Browser-Automation Gateway Tasks (<em>N</em> = 3,426):</strong> <code>SUCCESS</code> 2,274 (66.4%), <code>CANCELLED</code> 646 (18.9%), <code>FAILED</code> 445 (13.0%), <code>SUPERSEDED</code> 45 (1.3%), <code>RUNNING</code> 8, <code>DELETED</code> 8.</li>
+  <li><strong>Fail-Closed Preflight Gate (<em>n</em> = 518 events):</strong> <code>SUCCESS</code> 456 (88.0%) vs. <code>BLOCKED</code> <strong>62 (12.0%)</strong>—catching malformed metadata or policy violations locally before external dispatch.</li>
+</ul>
+
+<figure>
+  <img src="../figures/fig9_operational_reliability_audit.png" alt="Operational Reliability Audit">
+  <figcaption><strong>Figure 3.</strong> Anonymized reliability distributions across (a) 669 LLM/Vision gateway calls, (b) 3,426 browser-automation task states, and (c) 518 fail-closed preflight verification events.</figcaption>
+</figure>
+
+<h2>4. Limitations &amp; Reproducibility</h2>
+<div class="callout">
+  <strong>Limitations:</strong> Experiment B uses synthetic structured frames rather than real natural videos under combined attacks (crop + flip + speed scaling + picture-in-picture). Experiment A predicts operational labels rather than multi-annotator human consensus. Experiment C reflects a single-operator dual-hub environment and may not generalize to commercial enterprise SLA infrastructure.
+</div>
+<p>All code, metrics (<code>results/baselines_and_reliability.json</code>), figures, and anonymized CSV tables regenerate deterministically via <code>scripts/run_baselines_and_paper3.py</code>. Companion CLI tooling (<code>dHash</code>, <code>dHash_flip</code>, <code>aHash</code>, DCT <code>pHash</code>, <code>audit-video</code>) is packaged in <code>short-video-provenance-kit v0.2.0</code> (MIT, CI-tested with <code>pytest</code> 5/5).</p>
+
+</body>
+</html>

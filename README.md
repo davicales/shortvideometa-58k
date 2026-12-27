@@ -20,10 +20,15 @@ Open, strictly anonymized research datasets, reproducible analysis scripts, publ
 ## Preprints Included (`papers/`)
 1. **ShortVideoMeta-58K** (`paper1_shortvideometa_58k.pdf`) — Anonymized metadata analysis of **58,714 clips** (57.15 hrs, 30 fps), **3,153 BGM tempo tracks**, **1,560 action hooks**, **455 aesthetic purity audits**, and **46,375 automated purge records**.
    - Key result: text-free clips are **28.6% longer** (median `4.18s` vs `3.25s`, Mann–Whitney *p* = `6.44e-275`).
-   - Key result: OCR overlays (`n=34,290`) cover median `1.87%` frame area (mean `3.38%`) and concentrate at median `center_y = 0.8913`.
+   - Key result: OCR overlays (`n=34,290`) cover median `1.87%` frame area (mean `3.38%`) and concentrate at median `center_y = 0.8913`, making **78.47%** of clips salvageable.
 2. **Wrapper Contamination & Mirror-Flip dHash Blindness** (`paper2_wrapper_taxonomy.pdf`) — Empirical study of **1,933 moderated specimens**, **51 unframing recipes**, and **353 64-bit dHash vectors**.
    - Key result: median active content area after unframing is **57.9%** (~40% decorative wrapper framing).
    - Key result: horizontal mirror-flip yields median Hamming distance **30.0 / 64 bits** against unflipped dHash.
+3. **Empirical Baselines, Hash Attack Robustness & Fail-Closed Reliability** (`paper3_benchmarks_and_reliability.pdf`, `v1.1.0`) — 5-fold stratified CV baselines (`N=58,714`, Macro-F1 `0.5656 → 0.9745`), synthetic 6-attack hash robustness benchmark (`dHash`/`pHash` vs dual-orientation `*_flip`: ROC-AUC `0.443 → 1.000` on mirror flip), and anonymized reliability logs (`669` LLM/Vision calls, `3,426` browser tasks, `518` preflight events).
+
+## Hugging Face Assets
+- **Dataset:** https://huggingface.co/datasets/cetha/shortvideometa-58k
+- **Live ZeroGPU Demo:** https://huggingface.co/spaces/cetha/short-video-provenance-auditor
 
 ## Repository Structure
 ```text
