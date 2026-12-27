@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShortVideoMeta-58K: An Anonymized Multimodal Metadata, Overlay Localization, and Action-Hook Dataset</title>
+<style>
+@page {
+  size: A4;
+  margin: 17mm 16mm 17mm 16mm;
+  @bottom-center {
+    content: "ShortVideoMeta-58K  |  Open Research Preprint (v1.0, Dec 2026)  |  Page " counter(page) " of " counter(pages);
+    font-family: Georgia, serif; font-size: 7.4pt; color: #555;
+  }
+}
+* { box-sizing: border-box; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 9.5pt; line-height: 1.44; color: #16181d; margin: 0; }
+.title-block { border-bottom: 2px solid #1e3a5f; padding-bottom: 10px; margin-bottom: 12px; text-align: center; }
+.badge { display: inline-block; font-family: 'Segoe UI', Arial, sans-serif; font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; background: #edf3f9; color: #1e3a5f; border: 1px solid #bfd2e6; padding: 2px 8px; border-radius: 3px; margin-bottom: 6px; }
+h1.paper-title { font-size: 15.6pt; line-height: 1.22; margin: 4px 0 6px; color: #0f2540; }
+.authors { font-size: 9.8pt; font-weight: bold; margin: 2px 0; }
+.affiliation { font-size: 8.4pt; font-style: italic; color: #4b5563; margin: 0 0 3px; }
+.meta-line { font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.6pt; color: #555; }
+.abstract-box { background: #f6f8fb; border-left: 3.5px solid #1e3a5f; padding: 9px 13px; margin: 10px 0 12px; font-size: 8.9pt; }
+.abstract-box .label { font-family: 'Segoe UI', Arial, sans-serif; text-transform: uppercase; font-size: 7.6pt; letter-spacing: .06em; color: #1e3a5f; font-weight: 700; display: block; margin-bottom: 2px; }
+.keywords { font-size: 8.3pt; color: #374151; margin-top: 5px; }
+h2 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.9pt; color: #0f2540; border-bottom: 0.8px solid #d1d5db; padding-bottom: 2px; margin: 12px 0 5px; page-break-after: avoid; }
+h3 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.3pt; color: #1e3a5f; margin: 8px 0 3px; page-break-after: avoid; }
+p { margin: 0 0 6px; text-align: justify; }
+ul, ol { margin: 2px 0 7px; padding-left: 18px; }
+li { margin-bottom: 2.5px; text-align: justify; }
+code { font-family: Consolas, monospace; font-size: 8.1pt; background: #f1f5f9; padding: 1px 3px; border-radius: 2px; }
+table { width: 100%; border-collapse: collapse; margin: 7px 0 9px; font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.9pt; page-break-inside: avoid; }
+th { background: #1e3a5f; color: #fff; font-weight: 600; text-align: left; padding: 4px 6px; border: 0.6px solid #1e3a5f; }
+td { padding: 3.6px 6px; border: 0.6px solid #d1d5db; vertical-align: top; }
+tr:nth-child(even) td { background: #f9fafb; }
+figure { margin: 8px 0 10px; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; height: auto; border: 0.6px solid #e5e7eb; }
+figcaption { font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.7pt; color: #374151; text-align: left; margin-top: 3px; line-height: 1.32; }
+.callout { background: #fff8eb; border-left: 3px solid #d97706; padding: 6px 10px; font-size: 8.6pt; margin: 7px 0 9px; }
+.refs p { font-size: 8.3pt; padding-left: 16px; text-indent: -16px; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <div class="badge">Dataset &amp; Empirical Benchmark Preprint &bull; CC-BY-4.0 / MIT</div>
+  <h1 class="paper-title">ShortVideoMeta-58K: An Anonymized Multimodal Metadata, Overlay Localization, and Action-Hook Dataset for Short-Form Video Curation</h1>
+  <div class="authors">Hieu Nguyen<sup>1</sup></div>
+  <div class="affiliation"><sup>1</sup>Independent Researcher &nbsp;|&nbsp; ORCID: <code>0009-0002-1370-0658</code> &nbsp;|&nbsp; GitHub: <code>davicales</code> &nbsp;|&nbsp; Hugging Face: <code>cetha</code></div>
+  <div class="meta-line">Version 1.0 &bull; December 27, 2026 &bull; Artifact License: CC-BY-4.0 (Data/Text), MIT (Code) &bull; Zenodo DOI: <em>pending upload</em></div>
+</div>
+
+<div class="abstract-box">
+  <span class="label">Abstract</span>
+  Automated curation of short-form video corpora requires filtering burned-in text, watermarks, low-quality frames, synthetic CGI outliers, and near-duplicate shots—yet publicly shareable operational metadata from real multi-stage video pipelines remains scarce due to copyright restrictions. We introduce <strong>ShortVideoMeta-58K</strong>, a strictly anonymized, zero-media metadata dataset spanning <strong>58,714 video clips</strong> (57.15 total hours at 30 fps) extracted from 16,900 processed source videos across 18 anonymized channels, complemented by <strong>3,153 background-music (BGM) tempo profiles</strong>, <strong>1,560 high-energy action-hook annotations</strong>, <strong>455 fine-grained aesthetic purity audits</strong>, and <strong>46,375 automated purge records</strong>. Every identifier is pseudonymized via salted SHA-256 hashing and passes a fail-closed privacy audit (0 URLs, 0 local/cloud paths, 0 emails, 0 raw OCR text strings). Empirical analysis reveals three actionable findings: (1) text-free clips are <strong>28.6% longer</strong> in median duration than text-overlaid clips (4.18 s vs. 3.25 s; Mann&ndash;Whitney <em>U</em>, <em>p</em> = 6.44 &times; 10<sup>&minus;275</sup>); (2) OCR-detected overlays (<em>n</em> = 34,290 clips) occupy a median <strong>1.87%</strong> of frame area (mean 3.38%) and cluster sharply near the lower frame edge (median <code>center_y</code> = 0.8913), enabling <strong>78.47%</strong> of cataloged clips to be classified as rescuable without full discard; and (3) perceptual hashing compresses the corpus from 58,714 clips to 47,625 visual clusters (1.2328&times; ratio, 82.87% singletons), while source-channel volume exhibits substantial skew (Gini = 0.5697).
+  <div class="keywords"><strong>Keywords:</strong> short-form video dataset, watermark and text localization, perceptual clustering, video curation, multimodal metadata, open benchmark.</div>
+</div>
+
+<h2>1. Introduction &amp; Motivation</h2>
+<p>Modern short-form video understanding, automatic editing, and content-provenance research depend on understanding the structural noise embedded in real-world vertical and widescreen footage. Unlike curated academic benchmarks captured under controlled conditions, production-scale harvested corpora contain persistent burned-in captions, corner watermarks, intro cover frames, multi-region text banners, 3D CGI inserts, duplicate re-cuts, and severe channel-level volume imbalance.</p>
+<p>Distributing raw scraped video files directly violates copyright and platform terms of service. Consequently, researchers outside large industrial labs lack empirical distributions of shot durations, overlay geometry, purge rates, perceptual redundancy, and audio tempo profiles. <strong>ShortVideoMeta-58K</strong> addresses this gap through a privacy-preserving, metadata-only release: zero video pixels, zero audio waveforms, and zero identifiable channel names or OCR text strings are redistributed. All quantitative tables, datasets, and figures in this paper are regenerated reproducibly from the accompanying pipeline script <code>scripts/build_research_artifacts.py</code>.</p>
+
+<h2>2. Dataset Construction &amp; Anonymization Protocol</h2>
+<p>The dataset is compiled from a multi-stage automated video curation database tracking source decomposition, OCR/vision verification, perceptual hash (pHash) clustering, BGM beat extraction, action-hook selection, aesthetic auditing, and purge logging. The pipeline processes <strong>16,900</strong> source videos (16,368 native passes and 6,747 secondary recovery passes), retaining <strong>58,714</strong> cataloged clips while recording <strong>46,375</strong> purged segments and <strong>1,597</strong> quarantined suspect items.</p>
+
+<h3>2.1 Strict De-Identification &amp; Fail-Closed Privacy Audit</h3>
+<ul>
+  <li><strong>Pseudonymized Keys:</strong> Original clip, channel, source-video, cluster, BGM, and hook IDs are replaced with truncated salted SHA-256 digests (<code>c_*</code>, <code>ch_*</code>, <code>sv_*</code>, <code>cl_*</code>, <code>bgm_*</code>, <code>hk_*</code>).</li>
+  <li><strong>Text &amp; Path Removal:</strong> Titles, filenames, local/cloud paths, URLs, and raw OCR text content inside <code>watermark_bbox</code> are stripped prior to export. Only numeric geometry (<code>box_count</code>, <code>total_area_frac</code>, <code>mean_score</code>, <code>mean_center_y</code>) and normalized categorical labels are retained.</li>
+  <li><strong>Automated Leak Scan:</strong> Every released table passes regex verification confirming zero occurrences of HTTP(S) URLs, Windows drive paths, email addresses, or cloud-storage tokens (all 8 tables: <code>0/0/0/0</code> hits). Channel-specific suffixes inside historical purge strings are normalized into 4 generic categories.</li>
+</ul>
+
+<table>
+  <thead>
+    <tr><th>Released Table</th><th>Format</th><th>Rows</th><th>Cols</th><th>Primary Research Content</th><th>Leak Check</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>shortvideometa_58k_clips</code></td><td>Parquet + 2K CSV</td><td>58,714</td><td>32</td><td>Duration, orientation, fps, text/OCR geometry, cluster, rescue action</td><td>0 leaks</td></tr>
+    <tr><td><code>shortvideometa_purged_audit</code></td><td>Parquet</td><td>46,375</td><td>2</td><td>Normalized purge reason category and clip duration</td><td>0 leaks</td></tr>
+    <tr><td><code>shortvideometa_bgm</code></td><td>CSV</td><td>3,153</td><td>5</td><td>Track duration, estimated BPM, beat count, reuse count</td><td>0 leaks</td></tr>
+    <tr><td><code>shortvideometa_action_hooks</code></td><td>CSV</td><td>1,560</td><td>17</td><td>Action climax taxonomy, cut type, cliffhanger timestamp</td><td>0 leaks</td></tr>
+    <tr><td><code>shortvideometa_zen_audit</code></td><td>CSV</td><td>455</td><td>8</td><td>Aesthetic purity tag, nature dominance, human presence, CGI flag</td><td>0 leaks</td></tr>
+    <tr><td><code>cartoon_curation_jobs</code>*</td><td>CSV</td><td>1,000</td><td>4</td><td>Supplementary animation curation states &amp; aspect/style clusters</td><td>0 leaks</td></tr>
+    <tr><td><code>stickers_ontology</code>*</td><td>CSV</td><td>972</td><td>6</td><td>Supplementary overlay sticker taxonomy (emotion/intent/direction)</td><td>0 leaks</td></tr>
+  </tbody>
+</table>
+<p style="font-size:7.6pt;color:#555;margin-top:-5px;">*Supplementary open artifacts included in the repository bundle for downstream editing and affective-overlay tasks.</p>
+
+<h2>3. Empirical Analysis &amp; Findings</h2>
+
+<h3>3.1 Clip Duration, Aspect Ratio, and Text-Overlay Association</h3>
+<p>All 58,714 cataloged clips are standardized at <strong>30 fps</strong>, totaling <strong>57.15 hours</strong> of footage (mean 3.504 s, SD 1.487 s, median 3.65 s, IQR 2.00&ndash;4.57 s, p10&ndash;p90: 1.67&ndash;5.29 s). Widescreen <code>16:9</code> accounts for <strong>30,542 clips (52.0%)</strong>, strict vertical <code>9:16</code> for <strong>18,492 (31.5%)</strong>, other portrait ratios for <strong>9,491 (16.2%)</strong>, other landscape for 186 (0.3%), and square <code>1:1</code> for 3 clips.</p>
+<p>Vision verification covers <strong>58,448 clips (99.55%)</strong>. Stratifying clip duration by text-overlay presence exposes a pronounced pacing gap: clips without burned-in text (<code>has_text=0</code>, <em>n</em> = 27,468) have a median duration of <strong>4.18 s</strong>, whereas clips containing text overlays (<code>has_text&gt;0</code>, <em>n</em> = 31,246) have a median duration of <strong>3.25 s</strong> (two-sided Mann&ndash;Whitney <em>U</em> = 5.02 &times; 10<sup>8</sup>, <em>p</em> = 6.44 &times; 10<sup>&minus;275</sup>). This <strong>28.6% longer shot duration</strong> for clean clips reflects the faster editorial rhythm typical of caption-driven short-form storytelling versus ambient cinematic shots.</p>
+
+<figure>
+  <img src="../figures/fig1_shortvideometa_duration_aspect.png" alt="Clip Duration and Aspect Ratio Distribution">
+  <figcaption><strong>Figure 1.</strong> (a) Probability density of clip duration stratified by text-overlay level (<em>has_text</em> 0 vs. 1 vs. 2), demonstrating systematically longer shot durations for clean, text-free footage (median 4.18 s vs. 3.25 s). (b) Frame aspect-ratio composition across all <em>N</em> = 58,714 clips.</figcaption>
+</figure>
+
+<h3>3.2 Spatial Geometry of Watermarks &amp; Text Overlays</h3>
+<p>Across the catalog, <strong>34,290 clips (58.4%)</strong> contain at least one OCR-detected watermark or text bounding box (mean OCR confidence <strong>0.7634</strong>). Among these, the total overlay area occupies a median of <strong>1.87%</strong> of frame pixels (mean <strong>3.38%</strong>). Critically, the vertical center coordinate concentrates strongly near the bottom margin (median <code>center_y</code> = <strong>0.8913</strong>), consistent with subtitle bars, platform handles, and disclaimer strips.</p>
+<p>Using rule-grounded spatial triage (<code>text_region_category</code>), <strong>27,567 clips (46.9%)</strong> are clean (<code>none</code>); <strong>17,621 (30.0%)</strong> restrict overlays to a <code>bottom_banner</code>; <strong>825 (1.4%)</strong> to a <code>top_banner</code>; and <strong>422 (0.7%)</strong> to a <code>top_transient_3s</code> segment. Conversely, <strong>12,200 clips (20.8%)</strong> exhibit non-trivial obstruction: <code>multi_region_fatal</code> (8,696; 14.8%), <code>center_fatal</code> (3,431; 5.8%), and <code>excessive_area_fatal</code> (73; 0.1%). Pairing spatial location with remediation policy marks <strong>78.47%</strong> of cataloged clips as <code>is_rescuable=1</code> (17,621 via lower-band masking/overlay, 1,247 via top cropping, and 27,468 requiring no edit), versus 12,375 marked <code>unrescuable</code>.</p>
+
+<table>
+  <thead>
+    <tr><th>Spatial Region Category</th><th>Clips</th><th>Share</th><th>Assigned Remediation Action</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>none</code> (overlay-free)</td><td>27,567</td><td>46.95%</td><td>No remediation required</td></tr>
+    <tr><td><code>bottom_banner</code></td><td>17,621</td><td>30.01%</td><td>Lower-band masking / sticker overlay</td></tr>
+    <tr><td><code>multi_region_fatal</code></td><td>8,696</td><td>14.81%</td><td>Discard / unrescuable</td></tr>
+    <tr><td><code>center_fatal</code></td><td>3,431</td><td>5.84%</td><td>Discard / unrescuable</td></tr>
+    <tr><td><code>top_banner</code> / <code>top_transient_3s</code></td><td>1,247</td><td>2.12%</td><td>Top crop or trim first 3 s</td></tr>
+    <tr><td><code>excessive_area_fatal</code> / missing</td><td>152</td><td>0.26%</td><td>Discard / quarantine</td></tr>
+  </tbody>
+</table>
+
+<h3>3.3 Perceptual Deduplication, Source Skew &amp; Purge Funnel</h3>
+<p>Perceptual hashing groups 58,714 clips into <strong>47,625 distinct clusters</strong> (compression ratio <strong>1.2328&times;</strong>). Singletons comprise <strong>82.87%</strong> of clusters, with p99 cluster size of 4 and a maximum of 15 near-identical clips. Source contribution is substantially skewed across the 18 anonymized channels (<strong>Gini = 0.5697</strong>): the top channel accounts for <strong>19.36%</strong> and the top three channels account for <strong>48.61%</strong> of all retained clips—highlighting why stratified sampling is essential when benchmarking models on harvested video corpora.</p>
+<p>The automated purge audit logs <strong>46,375 discarded segments</strong> across four normalized failure categories: <code>degraded_or_cropped</code> (16,937; 36.5%), <code>intro_cover_frame</code> (13,266; 28.6%), <code>text_or_subtitle</code> (10,440; 22.5%), and <code>degraded_hook_segment</code> (5,732; 12.4%). Combining retained and purged records yields an effective pre-curation discard rate of <strong>44.1%</strong> (46,375 / 105,089), underscoring the hidden preprocessing overhead of wild short-form video curation.</p>
+
+<figure>
+  <img src="../figures/fig3_shortvideometa_skew_purge.png" alt="Channel Skew, OCR Vertical Density, and Purge Audit">
+  <figcaption><strong>Figure 2.</strong> (a) Log-scale clip count across 18 anonymized source channels (Gini = 0.5697). (b) Distribution of mean vertical position (<code>center_y</code>) for OCR-detected overlays across <em>n</em> = 34,290 clips, showing strong clustering in the bottom 15% of frames (median = 0.8913). (c) Automated purge reasons across <em>N</em> = 46,375 discarded clip records.</figcaption>
+</figure>
+
+<h3>3.4 BGM Tempo Profiles, Action Hooks &amp; Aesthetic Purity Audit</h3>
+<p>Audio-track analysis links <strong>9,492 video&ndash;BGM associations</strong> to <strong>3,153 unique BGM tracks</strong>. Estimated tempo spans a wide bimodal/broad spectrum centered at <strong>117.6 BPM</strong> (mean 117.4, IQR 61.8 BPM). Track reuse follows an extreme heavy-tailed distribution: median usage is <strong>3</strong>, p90 reaches <strong>558</strong>, and the single most reused track appears <strong>41,086</strong> times.</p>
+<p>Within the high-energy subset (<strong>1,560 action hooks</strong>, median duration 5.57 s, median cliffhanger timestamp 2.50 s), five action categories appear: <code>impact_shatter</code> (596; 38.2%), <code>speed_drift</code> (369; 23.7%), <code>pyro_fire</code> (283; 18.1%), <code>extreme_stunt</code> (206; 13.2%), and <code>storm_lightning</code> (106; 6.8%), paired with cut recommendations <code>cliffhanger_freeze</code> (802), <code>flash_drop</code> (389), and <code>kinetic_match</code> (369).</p>
+<p>Finally, a focused multimodal aesthetic purity audit (<strong><em>n</em> = 455</strong> landscape candidates) illustrates how naive keyword tagging fails for serene/nature curation: although <code>nature_dominant</code> holds for 49.89% and <code>human_presence=none</code> for 66.4% (302/455), only <strong>138 clips (30.3%)</strong> achieve <code>pure_nature</code> status, while <strong>100 (22.0%)</strong> exhibit <code>modern_clutter</code>, <strong>51 (11.2%)</strong> contain ambient distant people, <strong>40 (8.8%)</strong> show aesthetic mismatch, <strong>36 (7.9%)</strong> are multi-cut montages, and <strong>27 (5.9%)</strong> are <strong>3D CGI renders</strong> indistinguishable from live nature footage via coarse scene tags alone.</p>
+
+<figure>
+  <img src="../figures/fig2_shortvideometa_audio_hooks_audit.png" alt="BGM Tempo, Action Hooks, and Aesthetic Audit">
+  <figcaption><strong>Figure 3.</strong> (a) Estimated BPM distribution of 3,153 unique BGM tracks (median 117.6 BPM, IQR 61.8). (b) Action-hook category frequencies (<em>n</em> = 1,560). (c) Top 8 fine-grained aesthetic purity audit tags plus grouped tail (<em>n</em> = 455 total clips), highlighting synthetic 3D CGI (<em>n</em> = 27) and modern-clutter contamination (<em>n</em> = 100).</figcaption>
+</figure>
+
+<h2>4. Recommended Benchmark Tasks</h2>
+<ol>
+  <li><strong>Overlay Salvageability Prediction:</strong> Given spatial OCR statistics and clip duration/orientation, predict <code>none | lower-band salvage | top crop | fatal discard</code>, evaluated with macro-F1 to prevent dominance by the <code>none</code> class.</li>
+  <li><strong>Perceptual Cluster Recall &amp; De-biasing:</strong> Measure retrieval diversity under channel-balanced vs. raw sampling (accounting for Gini = 0.5697 source skew).</li>
+  <li><strong>Action-Climax Cut Selection:</strong> Benchmark VLM/audio models on identifying optimal cliffhanger timestamps (median 2.50 s) aligned to BGM beats.</li>
+  <li><strong>Synthetic CGI &amp; Purity Filtering:</strong> Evaluate zero-shot vision classifiers on separating <code>pure_nature</code> from <code>3d_cgi</code> and <code>modern_clutter</code> outliers.</li>
+</ol>
+
+<h2>5. Limitations, Ethics &amp; Data Governance</h2>
+<div class="callout">
+  <strong>Limitations:</strong> (1) Labels originate from automated OCR and multimodal vision pipelines audited operationally rather than double-blind multi-annotator human consensus; downstream papers should report human-verified validation subsets. (2) Source channels (<em>n</em> = 18) skew heavily toward scenic, lifestyle, and action short-form genres and do not represent news or talking-head distributions uniformly. (3) Historical purge logs lack pixel-level false-positive auditing. (4) No raw frames or audio are released, preventing end-to-end pixel model training solely from this archive.
+</div>
+<p><strong>Ethics &amp; Licensing:</strong> All released artifacts strictly exclude copyrighted media, personal identifiers, platform handles, URLs, and raw OCR text. The dataset release is licensed under <strong>CC-BY-4.0</strong> and the reproducible extraction/plotting scripts under <strong>MIT</strong>.</p>
+
+<h2>6. Reproducibility &amp; Availability</h2>
+<p>The anonymized Parquet/CSV tables, exact JSON metric dump (<code>results/computed_metrics.json</code>), privacy audit output, and Matplotlib figure generator are available at <code>scripts/build_research_artifacts.py</code>. Re-running the script regenerates identical pseudonymized identifiers via deterministic SHA-256 salting and fails closed if any URL, path, or email regex matches.</p>
+
+<h2>References</h2>
+<div class="refs">
+  <p>[1] Zauner, C. (2010). Implementation and Benchmarking of Perceptual Image Hash Functions. Upper Austria University of Applied Sciences.</p>
+  <p>[2] Krawetz, N. (2013). Kind of Like That (dHash Perceptual Difference Hashing). Hacker Factor Blog.</p>
+  <p>[3] Mann, H. B., &amp; Whitney, D. R. (1947). On a test of whether one of two random variables is stochastically larger than the other. <em>Annals of Mathematical Statistics</em>, 18(1), 50&ndash;60.</p>
+  <p>[4] Gebru, T., et al. (2021). Datasheets for Datasets. <em>Communications of the ACM</em>, 64(12), 86&ndash;92.</p>
+  <p>[5] McFee, B., et al. (2015). librosa: Audio and Music Signal Analysis in Python. <em>Proceedings of the 14th Python in Science Conference</em>, 18&ndash;25.</p>
+</div>
+
+</body>
+</html>

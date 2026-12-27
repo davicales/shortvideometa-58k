@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wrapper Contamination, Automated Moderation Filtering, and Mirror-Flip dHash Blindness in Cross-Platform Short-Form Video</title>
+<style>
+@page {
+  size: A4;
+  margin: 17mm 16mm 17mm 16mm;
+  @bottom-center {
+    content: "Cross-Platform Wrapper & dHash Study  |  Open Research Preprint (v1.0, Dec 2026)  |  Page " counter(page) " of " counter(pages);
+    font-family: Georgia, serif; font-size: 7.4pt; color: #555;
+  }
+}
+* { box-sizing: border-box; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 9.5pt; line-height: 1.44; color: #16181d; margin: 0; }
+.title-block { border-bottom: 2px solid #1e3a5f; padding-bottom: 10px; margin-bottom: 12px; text-align: center; }
+.badge { display: inline-block; font-family: 'Segoe UI', Arial, sans-serif; font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; background: #edf3f9; color: #1e3a5f; border: 1px solid #bfd2e6; padding: 2px 8px; border-radius: 3px; margin-bottom: 6px; }
+h1.paper-title { font-size: 15.2pt; line-height: 1.22; margin: 4px 0 6px; color: #0f2540; }
+.authors { font-size: 9.8pt; font-weight: bold; margin: 2px 0; }
+.affiliation { font-size: 8.4pt; font-style: italic; color: #4b5563; margin: 0 0 3px; }
+.meta-line { font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.6pt; color: #555; }
+.abstract-box { background: #f6f8fb; border-left: 3.5px solid #1e3a5f; padding: 9px 13px; margin: 10px 0 12px; font-size: 8.9pt; }
+.abstract-box .label { font-family: 'Segoe UI', Arial, sans-serif; text-transform: uppercase; font-size: 7.6pt; letter-spacing: .06em; color: #1e3a5f; font-weight: 700; display: block; margin-bottom: 2px; }
+.keywords { font-size: 8.3pt; color: #374151; margin-top: 5px; }
+h2 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.9pt; color: #0f2540; border-bottom: 0.8px solid #d1d5db; padding-bottom: 2px; margin: 12px 0 5px; page-break-after: avoid; }
+h3 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.3pt; color: #1e3a5f; margin: 8px 0 3px; page-break-after: avoid; }
+p { margin: 0 0 6px; text-align: justify; }
+ul, ol { margin: 2px 0 7px; padding-left: 18px; }
+li { margin-bottom: 2.5px; text-align: justify; }
+code { font-family: Consolas, monospace; font-size: 8.1pt; background: #f1f5f9; padding: 1px 3px; border-radius: 2px; }
+table { width: 100%; border-collapse: collapse; margin: 7px 0 9px; font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.9pt; page-break-inside: avoid; }
+th { background: #1e3a5f; color: #fff; font-weight: 600; text-align: left; padding: 4px 6px; border: 0.6px solid #1e3a5f; }
+td { padding: 3.6px 6px; border: 0.6px solid #d1d5db; vertical-align: top; }
+tr:nth-child(even) td { background: #f9fafb; }
+figure { margin: 8px 0 10px; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; height: auto; border: 0.6px solid #e5e7eb; }
+figcaption { font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.7pt; color: #374151; text-align: left; margin-top: 3px; line-height: 1.32; }
+.callout { background: #fff8eb; border-left: 3px solid #d97706; padding: 6px 10px; font-size: 8.6pt; margin: 7px 0 9px; }
+.refs p { font-size: 8.3pt; padding-left: 16px; text-indent: -16px; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <div class="badge">Empirical Study Preprint &bull; CC-BY-4.0 / MIT</div>
+  <h1 class="paper-title">Wrapper Contamination, Automated Moderation Filtering, and Mirror-Flip dHash Blindness in Cross-Platform Short-Form Video</h1>
+  <div class="authors">Hieu Nguyen<sup>1</sup></div>
+  <div class="affiliation"><sup>1</sup>Independent Researcher &nbsp;|&nbsp; ORCID: <code>0009-0002-1370-0658</code> &nbsp;|&nbsp; GitHub: <code>davicales</code> &nbsp;|&nbsp; Hugging Face: <code>cetha</code></div>
+  <div class="meta-line">Version 1.0 &bull; December 27, 2026 &bull; Companion Demo: <em>Short-Video Provenance &amp; Wrapper Auditor</em> &bull; Zenodo DOI: <em>pending upload</em></div>
+</div>
+
+<div class="abstract-box">
+  <span class="label">Abstract</span>
+  Reposted short-form videos frequently embed source footage inside social-media cards, split-screen fillers, or watermarked borders while applying horizontal flips to evade duplicate detection. Using anonymized operational records from a multi-platform media curation ledger, we report an empirical study of <strong>1,933 moderated specimens</strong> across five sources (YouTube, X, Douyin, Reddit, and local inputs; 66 anonymized channels), <strong>51 channel-level unframing recipes</strong>, and <strong>353 multi-offset 64-bit difference-hash (dHash) fingerprints</strong>. We uncover three quantitative results relevant to provenance, dataset hygiene, and robust moderation: (1) <strong>84.7%</strong> of ingested specimens are rejected prior to publishing (51.4% prefilter, 25.1% unclean overlay/wrapper, 4.6% missing media, 2.4% duplicate, 1.2% human rejection), yielding a 3.9% pass-through rate into queued/scheduled/published states; (2) across 51 unframing recipes spanning 8 layout types (led by <code>tweet_wrapper</code> at 35.3%), the median active content area retained after unframing is only <strong>57.9%</strong> (mean 60.81%), meaning roughly <strong>40% of visible screen area is non-content wrapper framing</strong>; and (3) comparing each video's 64-bit <code>dHash@50%</code> against its horizontally mirrored twin yields a median Hamming distance of <strong>30.0 / 64 bits</strong> (mean 29.55, near random expectation 32), empirically confirming that unmirrored dHash fails completely under trivial flip-evasion attacks.
+  <div class="keywords"><strong>Keywords:</strong> video provenance, content moderation, wrapper taxonomy, perceptual hashing, dHash mirror-flip evasion, short-form video.</div>
+</div>
+
+<h2>1. Introduction</h2>
+<p>Cross-platform short-form video ecosystems rely heavily on repackaged media: clips originally published on one platform reappear on others wrapped inside simulated tweet screenshots, stacked above gameplay/filler footage, framed by solid caption bars, or horizontally mirrored to bypass naive duplicate checks. For researchers building video evaluation sets or automated moderation pipelines, this creates two intertwined failures: <em>spatial contamination</em> (models attend to wrapper text rather than core footage) and <em>provenance blindness</em> (re-uploads slip past single-frame hashing).</p>
+<p>We quantify both phenomena using strictly anonymized records from a production-grade curation and publishing ledger—paired with an open-source, browser-testable provenance tool (<code>hf_space/app.py</code>) capable of computing flip-invariant <code>dHash</code> pairs and estimating wrapper crop ratios.</p>
+
+<h2>2. Data Sources &amp; De-Identification</h2>
+<ul>
+  <li><strong>Moderation Ledger (<code>specimen_ledger_anonymized.csv</code>, <em>N</em> = 1,933):</strong> Five ingestion sources across 66 anonymized channel handles: <code>youtube</code> (1,736; 89.8%), <code>x</code> (132; 6.8%), <code>douyin</code> (39; 2.0%), <code>local</code> (15; 0.8%), and <code>reddit</code> (11; 0.6%). Original URLs, titles, comments, file paths, and channel handles are stripped or replaced with salted SHA-256 pseudonyms.</li>
+  <li><strong>Unframing Recipes (<code>unframe_recipes_anonymized.csv</code>, <em>N</em> = 51):</strong> Normalized bounding-box crop fractions, layout classifications, split-screen indicators, mode labels, sample counts, and template consistency scores.</li>
+  <li><strong>Multi-Offset Video Fingerprints (<code>video_fingerprints_anonymized.csv</code>, <em>N</em> = 353):</strong> 64-bit hexadecimal dHash vectors sampled at 25%, 50%, and 75% of video duration alongside their horizontally mirrored counterparts (<code>291 youtube_cleaned</code>, <code>62 master_render</code>).</li>
+  <li><strong>Supplementary Operational Reliability:</strong> Aggregated task-level counts (zero payloads/IDs) from <code>3,426</code> gateway execution records (<code>SUCCESS</code> 2,274; <code>CANCELLED</code> 646; <code>FAILED</code> 445) and <code>665</code> fail-closed preflight pipeline events (<code>PREFLIGHT</code> 503; <code>BLOCKED</code> 62; <code>FAILED</code> 39; <code>SUCCESS</code> 538).</li>
+</ul>
+
+<h2>3. Empirical Findings</h2>
+
+<h3>3.1 Multi-Stage Moderation Funnel &amp; Rejection Breakdown</h3>
+<p>Table 1 summarizes moderation outcomes across the 1,933 ledger specimens. Automated gates eliminate <strong>1,614 specimens (83.5%)</strong> before human review, and human reviewers reject an additional 24 (1.2%), leaving <strong>76 specimens (3.9%)</strong> in active publishing states (<code>APPROVED_QUEUED</code> 34, <code>PUBLISHED</code> 32, <code>SCHEDULED</code> 10) and 210 (10.9%) held in hot/cold reservoirs.</p>
+
+<table>
+  <thead>
+    <tr><th>Moderation Status</th><th>Count</th><th>Share</th><th>Platform Highlight (YouTube / X / Douyin)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>REJECTED_PREFILTER</code></td><td>994</td><td>51.42%</td><td>929 / 51 / 10</td></tr>
+    <tr><td><code>REJECTED_UNCLEAN</code></td><td>486</td><td>25.14%</td><td>431 / 35 / 15</td></tr>
+    <tr><td><code>RESERVOIR_HOT</code></td><td>207</td><td>10.71%</td><td>186 / 16 / 5</td></tr>
+    <tr><td><code>REJECTED_MISSING_MEDIA</code></td><td>88</td><td>4.55%</td><td>85 / 1 / 1</td></tr>
+    <tr><td><code>REJECTED_DUPLICATE</code></td><td>46</td><td>2.38%</td><td>25 / 19 / 1 (<strong>14.4%</strong> of X items)</td></tr>
+    <tr><td><code>APPROVED_QUEUED</code> / <code>SCHEDULED</code> / <code>PUBLISHED</code></td><td>76</td><td>3.93%</td><td>55 / 2 / 4 (+ 15 local)</td></tr>
+    <tr><td><code>REJECTED_BY_HUMAN</code></td><td>24</td><td>1.24%</td><td>18 / 3 / 3</td></tr>
+    <tr><td><code>PENDING_APPROVAL</code> / <code>RESERVOIR_COLD</code> / <code>LOCKED</code></td><td>12</td><td>0.62%</td><td>7 / 5 / 0</td></tr>
+  </tbody>
+</table>
+
+<p>Notably, <strong>X-sourced candidates exhibit a 14.4% duplicate rejection rate (19/132)</strong>—roughly 10&times; higher than YouTube's 1.4% (25/1,736)—reflecting aggressive viral cross-reposting across short-clip aggregator feeds. Across normalized rejection reasons, <code>quality_gate</code> dominates (714), followed by <code>insufficient_speech_words</code> (144), <code>style_contract_violation</code> (118), <code>visual_overlay_unclean</code> (95), <code>missing_or_unavailable_media</code> (93), <code>vision_verification_failed</code> (79), <code>low_narrative_payoff</code> (50), <code>montage_cuts</code> (48), <code>gemini_content_refusal</code> (36), <code>duration_out_of_bounds</code> (36), and <code>audio_silent_or_quiet</code> (19).</p>
+
+<figure>
+  <img src="../figures/fig4_wrapper_moderation_outcomes.png" alt="Moderation Outcomes and Rejection Reasons">
+  <figcaption><strong>Figure 1.</strong> (a) Distribution of moderation statuses across <em>N</em> = 1,933 cross-platform specimens. Automated prefilter and cleanliness gates account for 76.6% of all records. (b) Top 10 normalized rejection categories.</figcaption>
+</figure>
+
+<h3>3.2 Wrapper Layout Taxonomy &amp; Active Content Area Loss</h3>
+<p>Across 51 profiled channel recipes, wrapper framing follows eight recurring structural patterns. Only <strong>19 recipes (37.3%)</strong> deliver full-bleed footage (<code>full_bleed_9_16</code>: 11; <code>full_bleed</code>: 8), whereas <strong>32 recipes (62.7%)</strong> introduce persistent graphic wrappers, cards, split-screen fillers, or watermark frames:</p>
+<ul>
+  <li><code>tweet_wrapper</code>: <strong>18 (35.3%)</strong> &mdash; simulated social-post header card above cropped clip.</li>
+  <li><code>white_top_card_lower_pane</code>: <strong>5 (9.8%)</strong> &mdash; static white caption panel over lower video pane.</li>
+  <li><code>split_screen_bottom_filler</code>: <strong>4 (7.8%)</strong> &amp; <code>split_screen_top_reaction</code>: <strong>1 (2.0%)</strong> &mdash; 9.8% total split-screen incidence.</li>
+  <li><code>wrapper_with_watermark</code>: <strong>3 (5.9%)</strong> &amp; <code>dark_top_card_center_pane</code>: <strong>1 (2.0%)</strong>.</li>
+</ul>
+<p>Template deployment modes divide into <code>fixed_template</code> (18), <code>style_reference_only</code> (13), <code>adaptive_template</code> (10), and <code>passthrough</code> (10). Consistency scores are high overall (mean <strong>0.8345</strong>, median <strong>0.8500</strong>, IQR <strong>0.7710&ndash;0.9975</strong>, range 0.306&ndash;1.000), enabling deterministic channel-level unframing once a recipe is calibrated. Crucially, across the 50 recipes with valid crop bounds, the <strong>active core content retains only a median 57.9% of frame area (mean 60.81%)</strong>—confirming that ~40% of pixels in typical wrapped short-form reposts are decorative framing, static headers, or filler panes.</p>
+
+<figure>
+  <img src="../figures/fig5_wrapper_taxonomy_consistency.png" alt="Wrapper Taxonomy and Consistency Scores">
+  <figcaption><strong>Figure 2.</strong> (a) Incidence of 8 wrapper layout archetypes across <em>N</em> = 51 channel unframing recipes. (b) Template consistency score distributions across the four dominant layout classes.</figcaption>
+</figure>
+
+<h3>3.3 Perceptual dHash Deduplication &amp; Mirror-Flip Blindness</h3>
+<p>We evaluate 353 64-bit <code>dHash@50%</code> vectors using exact pairwise Hamming distance. Inter-video nearest-neighbor distances exhibit a median of <strong>19.0 / 64 bits</strong> (p10 = 15.0 bits), cleanly separating distinct videos from the <strong>8 near-duplicate clusters</strong> detected at threshold &le; 6 bits (identical count at &le; 10 bits, confirming sharp separation in this corpus).</p>
+<p>However, two severe failure modes emerge for naive single-keyframe hashing:</p>
+<ol>
+  <li><strong>Horizontal Mirror-Flip Blindness:</strong> Comparing each video's <code>dHash@50%</code> against its own horizontally mirrored frame yields a median Hamming distance of <strong>30.0 / 64 bits</strong> (mean <strong>29.55</strong>)—virtually indistinguishable from two unrelated random hashes (expected distance 32 bits). Mirroring alone completely evades unflipped dHash indexes.</li>
+  <li><strong>Temporal Offset Drift:</strong> Comparing <code>dHash@25%</code> against <code>dHash@50%</code> within the <em>same</em> video produces a median distance of <strong>24.0 / 64 bits</strong>, demonstrating that single-offset hashing fails whenever re-uploaders trim even a few seconds from a clip's opening or ending.</li>
+</ol>
+
+<figure>
+  <img src="../figures/fig6_dhash_deduplication_analysis.png" alt="dHash Deduplication and Flip Sensitivity">
+  <figcaption><strong>Figure 3.</strong> (a) Inter-video nearest-neighbor Hamming distances for <em>n</em> = 353 64-bit <code>dHash@50%</code> fingerprints (8 near-duplicates &le; 6 bits). (b) Intra-video sensitivity: original vs. horizontal flip (median 30 bits) and 25% vs. 50% temporal offset (median 24 bits), both approaching uncorrelated noise (32 bits).</figcaption>
+</figure>
+
+<h2>4. Practical Implications for Multimodal Safety &amp; Systems</h2>
+<ul>
+  <li><strong>Unframe Before Vision Scoring:</strong> Feeding wrapped videos (~40% non-content area) directly into VLMs or OCR models introduces spurious prompt-injection/text-bias signals from wrapper captions. Applying channel-level unframing prior to downstream evaluation reduces noise and token waste.</li>
+  <li><strong>Dual-Orientation Multi-Offset Hashing:</strong> Any lightweight provenance index must store at minimum <code>(dHash, dHash_flip)</code> across multiple relative offsets (e.g., 25%/50%/75%) or adopt learned flip/crop-invariant video embeddings.</li>
+  <li><strong>Fail-Closed Preflight Gates:</strong> Across 665 recorded publishing-pipeline events, explicit fail-closed preflight verification intercepted <strong>62 blocked runs (9.3%)</strong> before external dispatch—preventing malformed metadata or unverified media from reaching live platforms.</li>
+</ul>
+
+<h2>5. Limitations &amp; Ethics</h2>
+<div class="callout">
+  <strong>Limitations:</strong> Platform coverage is heavily skewed toward YouTube (89.8% of specimens); findings for Reddit (<em>n</em> = 11) and Douyin (<em>n</em> = 39) should be treated as exploratory. The 353 fingerprint vectors reflect a curated post-clean vault rather than adversarial benchmark attacks (rotation, heavy blur, speed scaling, or picture-in-picture rescaling). Rejection reasons combine automated Vision/LLM gates with partial human overrides; future work should benchmark inter-rater reliability across independent human annotators.
+</div>
+<p><strong>Ethics &amp; Privacy:</strong> Zero source videos, URLs, comment bodies, handles, or account credentials are redistributed. Datasets are released under <strong>CC-BY-4.0</strong>; companion code and the Hugging Face Space demo (<code>hf_space/app.py</code>) are released under <strong>MIT</strong>.</p>
+
+<h2>References</h2>
+<div class="refs">
+  <p>[1] Krawetz, N. (2013). Kind of Like That (dHash). Hacker Factor Blog.</p>
+  <p>[2] Zauner, C. (2010). Implementation and Benchmarking of Perceptual Image Hash Functions. Upper Austria University of Applied Sciences.</p>
+  <p>[3] Wu, X., Hauptmann, A. G., &amp; Ngo, C.-W. (2007). Practical Elimination of Near-Duplicates from Web Video Search. <em>Proc. ACM Multimedia</em>, 218&ndash;227.</p>
+  <p>[4] Mitchell, M., et al. (2019). Model Cards for Model Reporting. <em>Proc. FAT*</em>, 220&ndash;229.</p>
+</div>
+
+</body>
+</html>

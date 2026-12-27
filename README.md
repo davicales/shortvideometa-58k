@@ -1,0 +1,50 @@
+# ShortVideoMeta-58K & Cross-Platform Wrapper Provenance Benchmark
+
+Open, strictly anonymized research datasets, reproducible analysis scripts, publication-grade figures, and preprint PDFs for studying short-form video curation, overlay/watermark localization, wrapper contamination, and flip-resistant perceptual hashing.
+
+## Privacy & Copyright Guarantee
+- **Zero raw media:** No video files, audio tracks, thumbnails, or frames are distributed.
+- **Zero PII / identifiers:** All clip, channel, video, cluster, BGM, and hook IDs are truncated salted SHA-256 pseudonyms.
+- **Fail-closed leak check:** Verified `0` URLs, `0` Windows paths, `0` emails, and `0` cloud-storage references across all 8 exported tables (`results/computed_metrics.json`).
+- **License:** Data & preprints under **CC-BY-4.0**; scripts & Hugging Face Space demo under **MIT**.
+
+## Preprints Included (`papers/`)
+1. **ShortVideoMeta-58K** (`paper1_shortvideometa_58k.pdf`) — Anonymized metadata analysis of **58,714 clips** (57.15 hrs, 30 fps), **3,153 BGM tempo tracks**, **1,560 action hooks**, **455 aesthetic purity audits**, and **46,375 automated purge records**.
+   - Key result: text-free clips are **28.6% longer** (median `4.18s` vs `3.25s`, Mann–Whitney *p* = `6.44e-275`).
+   - Key result: OCR overlays (`n=34,290`) cover median `1.87%` frame area (mean `3.38%`) and concentrate at median `center_y = 0.8913`.
+2. **Wrapper Contamination & Mirror-Flip dHash Blindness** (`paper2_wrapper_taxonomy.pdf`) — Empirical study of **1,933 moderated specimens**, **51 unframing recipes**, and **353 64-bit dHash vectors**.
+   - Key result: median active content area after unframing is **57.9%** (~40% decorative wrapper framing).
+   - Key result: horizontal mirror-flip yields median Hamming distance **30.0 / 64 bits** against unflipped dHash.
+
+## Repository Structure
+```text
+research_publications/
+├── datasets/                  # Anonymized Parquet & CSV tables (0 privacy leaks)
+├── figures/                   # 6 publication-grade 300-DPI PNG + vector PDF figures
+├── papers/                    # HTML sources + compiled A4 preprint PDFs
+├── results/
+│   └── computed_metrics.json  # Exact reproducible statistics + privacy audit report
+├── scripts/
+│   ├── build_research_artifacts.py
+│   └── render_preprints_pdf.py
+├── hf_space/                  # Gradio companion app (ZeroGPU-ready)
+│   ├── app.py
+│   └── requirements.txt
+├── APPLICATION_DRAFTS.md      # Grant/credit application drafts (TRC, Templar, Inference.net, Exa, Anthropic, OpenAI)
+├── CITATION.cff
+└── LICENSE
+```
+
+## Quick Reproduction
+```bash
+python scripts/build_research_artifacts.py
+python scripts/render_preprints_pdf.py
+```
+
+## Companion Publishing Checklist
+1. Register **ORCID** (`orcid.org/register`) and fill `<Author Name>` + ORCID in `CITATION.cff`, `LICENSE`, and both `papers/*.html`, then re-run `scripts/render_preprints_pdf.py`.
+2. Create a public GitHub repo (e.g. `shortvideometa-58k`), push this folder, and create release `v1.0.0`.
+3. Sign in to **Zenodo** (linked to ORCID & GitHub), archive release `v1.0.0` + both PDFs to receive a free **DOI** (auto-syncs to ORCID Works).
+4. Add the Zenodo DOI manually to **Google Scholar** (`My profile` → `+`).
+5. Push `hf_space/` to a public **Hugging Face Space** and `datasets/` to a **Hugging Face Dataset** card.
+6. Apply to independent-friendly programs using `APPLICATION_DRAFTS.md`.

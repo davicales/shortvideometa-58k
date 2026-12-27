@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these anonymized datasets or empirical preprints, please cite them as below."
+title: "ShortVideoMeta-58K & Cross-Platform Wrapper Provenance Benchmark"
+type: dataset
+authors:
+  - family-names: "Nguyen"
+    given-names: "Hieu"
+    orcid: "https://orcid.org/0009-0002-1370-0658"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: "CC-BY-4.0"
+keywords:
+  - short-form video
+  - dataset
+  - watermark detection
+  - perceptual hashing
+  - content provenance
+  - multimedia curation
