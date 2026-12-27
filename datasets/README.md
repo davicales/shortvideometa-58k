@@ -19,19 +19,19 @@ configs:
   - config_name: clips_58k
     data_files:
       - split: train
-        path: shortvideometa_58k_clips.parquet
+        path: https://raw.githubusercontent.com/davicales/shortvideometa-58k/main/datasets/shortvideometa_58k_clips.parquet
   - config_name: purged_audit
     data_files:
       - split: train
-        path: shortvideometa_purged_audit.parquet
+        path: https://raw.githubusercontent.com/davicales/shortvideometa-58k/main/datasets/shortvideometa_purged_audit.parquet
   - config_name: bgm
     data_files:
       - split: train
-        path: shortvideometa_bgm.csv
+        path: https://raw.githubusercontent.com/davicales/shortvideometa-58k/main/datasets/shortvideometa_bgm.csv
   - config_name: action_hooks
     data_files:
       - split: train
-        path: shortvideometa_action_hooks.csv
+        path: https://raw.githubusercontent.com/davicales/shortvideometa-58k/main/datasets/shortvideometa_action_hooks.csv
   - config_name: zen_audit
     data_files:
       - split: train
@@ -39,7 +39,7 @@ configs:
   - config_name: specimen_ledger
     data_files:
       - split: train
-        path: specimen_ledger_anonymized.csv
+        path: https://raw.githubusercontent.com/davicales/shortvideometa-58k/main/datasets/specimen_ledger_anonymized.csv
   - config_name: unframe_recipes
     data_files:
       - split: train
@@ -48,6 +48,18 @@ configs:
     data_files:
       - split: train
         path: video_fingerprints_anonymized.csv
+  - config_name: llm_gateway_usage
+    data_files:
+      - split: train
+        path: llm_gateway_usage_anonymized.csv
+  - config_name: gateway_outcomes
+    data_files:
+      - split: train
+        path: gateway_task_outcomes_agg.csv
+  - config_name: preflight_events
+    data_files:
+      - split: train
+        path: preflight_pipeline_events_agg.csv
   - config_name: human_validation_template
     data_files:
       - split: validation
@@ -58,28 +70,20 @@ configs:
 
 Strictly anonymized, **zero-media** multimodal metadata dataset suite by **Hieu Nguyen** ([ORCID: `0009-0002-1370-0658`](https://orcid.org/0009-0002-1370-0658)).
 
-- **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25677568`](https://doi.org/10.5281/zenodo.25677568) (Concept: `10.5281/zenodo.25677567`)
-- **GitHub (Code, Scripts, Preprints):** https://github.com/davicales/shortvideometa-58k
-- **Companion Python CLI (`svpk v0.2.0`):** https://github.com/davicales/short-video-provenance-kit
+- **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25677568`](https://doi.org/10.5281/zenodo.25677568) (Concept: [`10.5281/zenodo.25677567`](https://doi.org/10.5281/zenodo.25677567))
+- **GitHub (Code, Scripts, 3 Preprint PDFs):** https://github.com/davicales/shortvideometa-58k
+- **Companion Python CLI (`svpk v0.2.0`, MIT, JOSS draft):** https://github.com/davicales/short-video-provenance-kit
 - **Live ZeroGPU Demo:** https://huggingface.co/spaces/cetha/short-video-provenance-auditor
 
-## Included Tables
-| Config | Rows | Description |
-|---|---:|---|
-| `clips_58k` | 58,714 | Short-form clip metadata (duration, aspect, OCR bbox stats, pHash cluster, salvage action) |
-| `purged_audit` | 46,375 | Normalized automated purge records |
-| `bgm` | 3,153 | BGM duration, estimated BPM, beat counts, reuse counts |
-| `action_hooks` | 1,560 | High-energy action climax categories & cliffhanger timestamps |
-| `zen_audit` | 455 | Fine-grained aesthetic purity audit (nature vs clutter vs 3D CGI) |
-| `specimen_ledger` | 1,933 | Multi-platform moderation statuses & normalized rejection reasons |
-| `unframe_recipes` | 51 | Channel wrapper layout taxonomy & retained active content area |
-| `video_fingerprints` | 353 | Multi-offset 64-bit `dHash` (25%/50%/75%) + horizontal flip pairs |
-| `human_validation_template` | 200 | **Empty** stratified template for double-blind human annotation (Cohen's κ) |
+## Included Preprints
+1. *ShortVideoMeta-58K* — 58,714 clips (57.15 hrs, 30 fps), 46,375 purge records, 3,153 BGM tracks, 1,560 action hooks, 455 aesthetic purity audits.
+2. *Wrapper Contamination & Mirror-Flip dHash Blindness* — 1,933 moderated specimens, 51 unframe recipes (~40% non-content framing), 353 multi-offset 64-bit `dHash` fingerprints.
+3. *Empirical Baselines, Hash Attack Robustness & Fail-Closed Reliability* (`v1.1.0`) — 5-fold stratified CV baselines (`N=58,714`, Macro-F1 `0.5656 → 0.9745`), 6-attack hash benchmark (`dHash`/`pHash` vs dual-orientation `*_flip`: ROC-AUC `0.443 → 1.000`), and operational logs (`669` LLM/Vision calls, `3,426` browser tasks, `518` preflight events).
 
-## Usage
+## Quick Load
 ```python
 from datasets import load_dataset
-ds = load_dataset("cetha/shortvideometa-58k", "clips_58k", split="train")
+ds = load_dataset("cetha/shortvideometa-58k", "zen_audit", split="train")
 print(len(ds), ds[0])
 ```
 
@@ -92,7 +96,7 @@ Zero video pixels, zero audio tracks, zero raw OCR strings, zero URLs/paths/emai
   author    = {Nguyen, Hieu},
   title     = {ShortVideoMeta-58K \& Cross-Platform Wrapper Provenance Benchmark},
   year      = {2026},
-  version   = {1.0.0},
+  version   = {1.1.0},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25677568},
   url       = {https://doi.org/10.5281/zenodo.25677568}
