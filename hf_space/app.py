@@ -10,6 +10,13 @@ import numpy as np
 from PIL import Image
 import gradio as gr
 
+try:
+    import spaces
+    gpu_decorator = spaces.GPU
+except Exception:
+    def gpu_decorator(fn):
+        return fn
+
 
 def compute_dhash(img: Image.Image, hash_size: int = 8) -> str:
     gray = img.convert("L").resize((hash_size + 1, hash_size), Image.Resampling.LANCZOS)
@@ -41,6 +48,7 @@ def estimate_content_box(img: Image.Image, border_tol: float = 16.0) -> tuple[fl
     return round(area_frac, 4), (x1, y1, x2, y2)
 
 
+@gpu_decorator
 def analyze_pair(img_a: Image.Image, img_b: Image.Image | None = None) -> tuple[str, Image.Image | None]:
     if img_a is None:
         return "Please upload Frame A.", None
