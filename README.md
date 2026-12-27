@@ -1,6 +1,15 @@
 # ShortVideoMeta-58K & Cross-Platform Wrapper Provenance Benchmark
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25677568.svg)](https://doi.org/10.5281/zenodo.25677568)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--1370--0658-A6CE39)](https://orcid.org/0009-0002-1370-0658)
+[![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSE)
+
 Open, strictly anonymized research datasets, reproducible analysis scripts, publication-grade figures, and preprint PDFs for studying short-form video curation, overlay/watermark localization, wrapper contamination, and flip-resistant perceptual hashing.
+
+- **Version DOI (`v1.0.0`):** `10.5281/zenodo.25677568` (https://doi.org/10.5281/zenodo.25677568)
+- **Concept DOI (all versions):** `10.5281/zenodo.25677567` (https://doi.org/10.5281/zenodo.25677567)
+- **Author:** Hieu Nguyen — [ORCID: `0009-0002-1370-0658`](https://orcid.org/0009-0002-1370-0658)
+- **Companion CLI:** [short-video-provenance-kit](https://github.com/davicales/short-video-provenance-kit)
 
 ## Privacy & Copyright Guarantee
 - **Zero raw media:** No video files, audio tracks, thumbnails, or frames are distributed.
