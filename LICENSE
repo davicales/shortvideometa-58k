@@ -1,6 +1,14 @@
-MIT License (for code, scripts, and tooling under scripts/)
-Data and Preprint Manuscripts (under datasets/ and papers/) are licensed under
-Creative Commons Attribution 4.0 International (CC-BY-4.0).
+MIT License (for original code, scripts, and tooling under scripts/ and hf_space/)
+Derived, strictly anonymized metadata tables, annotations, and preprint manuscripts
+(under datasets/ and papers/) are licensed under Creative Commons Attribution 4.0
+International (CC-BY-4.0).
+
+Scope Clarification (Third-Party Content):
+CC-BY-4.0 applies SOLELY to the derived, anonymized metadata, schema, computed
+statistics, and original manuscripts created by the author. It grants NO rights to
+any original third-party video files, audio tracks, frames, thumbnails, platform
+assets, or trademarked content. No raw third-party media is stored or redistributed
+in this repository or its archived releases.
 
 Copyright (c) 2026 Hieu Nguyen (ORCID: 0009-0002-1370-0658)
 

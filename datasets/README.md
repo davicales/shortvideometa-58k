@@ -59,7 +59,7 @@ configs:
   - config_name: preflight_events
     data_files:
       - split: train
-        path: preflight_pipeline_events_agg.csv
+        path: preflight_pipeline_events_agg_v1_2.csv
   - config_name: human_validation_template
     data_files:
       - split: validation
@@ -87,8 +87,15 @@ ds = load_dataset("cetha/shortvideometa-58k", "zen_audit", split="train")
 print(len(ds), ds[0])
 ```
 
-## Privacy Guarantee
-Zero video pixels, zero audio tracks, zero raw OCR strings, zero URLs/paths/emails. All IDs are truncated salted SHA-256 pseudonyms verified fail-closed (`0` leaks across all exported tables).
+## Privacy, Legal Scope & Datasheet Notes
+- **License Scope Clarification:** **CC-BY-4.0** applies **solely** to the derived, strictly anonymized metadata tables, computed features, annotations, and original manuscripts in this dataset suite. It grants **no** license or rights to any original third-party video files, audio tracks, frames, thumbnails, or platform content (none of which are distributed). **MIT** applies to accompanying scripts and demo code.
+- **Zero-Media Guarantee:** Zero video pixels, zero audio tracks, zero raw OCR strings, zero URLs/paths/emails. All IDs are truncated salted SHA-256 pseudonyms verified fail-closed (`0` leaks across all exported tables).
+- **Known Methodological Limitations (2027-01-01 Audit):**
+  - *Hierarchical Grouping & Leakage Audit (`results/leakage_audit_2027.json`):* Naive 5-fold stratified CV overlaps **89.04%** `source_video_uid`, **27.88%** `cluster_uid`, and **100%** `channel_uid`. Under `GroupKFold(channel_uid)`, `HistGB` metadata-only falls `0.5656 → 0.3917 ± 0.1147` (`BA: 0.5971 → 0.4221`) and `LogReg (+OCR)` falls `0.8569 → 0.7253 ± 0.0830`.
+  - *Label Circularity Proven:* A depth-3 `DecisionTree` using only 4 OCR geometry features hits **`0.9368`** Macro-F1 (`GroupKFold source_video_uid`), and `HistGB_ocr_only` (`0.9395`) slightly beats `HistGB_meta_plus_ocr` (`0.9360`) under `channel_uid` hold-out. Do **not** cite `0.9745` as independent semantic generalization.
+  - *Channel-Confounded Significance:* The `+0.93 s` (`+28.62%`, Cliff's `δ = 0.1692`) duration gap holds under `source_video_uid` cluster bootstrap (`95% CI: [+0.87, +0.97] s`) but **crosses zero under `channel_uid` cluster bootstrap (`95% CI: [-1.06, +1.68] s`)**.
+  - *Human Gold Set Status:* `human_validation_template_200.csv` is intentionally **empty** (unlabelled). Inter-annotator agreement (Cohen's κ / Krippendorff's α) with two independent human annotators is pending.
+  - *Operational Logs Notice:* `preflight_events` now loads `preflight_pipeline_events_agg_v1_2.csv` (strictly generic pipeline stages; preserves `PREFLIGHT` = `456 + 62 = 518`). Future releases will include a manual TP/FP/FN/TN audit of intercepted preflight events.
 
 ## Citation
 ```bibtex

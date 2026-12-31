@@ -11,11 +11,16 @@ Open, strictly anonymized research datasets, reproducible analysis scripts, publ
 - **Author:** Hieu Nguyen — [ORCID: `0009-0002-1370-0658`](https://orcid.org/0009-0002-1370-0658)
 - **Companion CLI:** [short-video-provenance-kit](https://github.com/davicales/short-video-provenance-kit)
 
-## Privacy & Copyright Guarantee
+## Privacy, Legal Scope & Methodological Notice
 - **Zero raw media:** No video files, audio tracks, thumbnails, or frames are distributed.
 - **Zero PII / identifiers:** All clip, channel, video, cluster, BGM, and hook IDs are truncated salted SHA-256 pseudonyms.
 - **Fail-closed leak check:** Verified `0` URLs, `0` Windows paths, `0` emails, and `0` cloud-storage references across all 8 exported tables (`results/computed_metrics.json`).
-- **License:** Data & preprints under **CC-BY-4.0**; scripts & Hugging Face Space demo under **MIT**.
+- **License scope:** **CC-BY-4.0** applies **solely** to the derived anonymized metadata tables, annotations, and original preprint manuscripts — it grants **no** rights to any original third-party media (none distributed). Scripts & Hugging Face Space demo are under **MIT**.
+- **2027-01-01 Audit Summary (`results/leakage_audit_2027.json`):**
+  - Naive 5-fold `StratifiedKFold` overlaps **89.04%** `source_video_uid`, **27.88%** `cluster_uid`, and **100%** `channel_uid`.
+  - Under `GroupKFold(channel_uid)`, `HistGB` metadata-only drops `0.5656 → 0.3917 ± 0.1147` (`BA: 0.5971 → 0.4221`), `LogReg (+OCR)` drops `0.8569 → 0.7253 ± 0.0830`, and OCR-only `HistGB` (`0.9395`) slightly outperforms full features (`0.9360`), while a depth-3 `DecisionTree` on OCR features alone achieves `0.9368` — confirming strong label circularity.
+  - Paper 1 duration gap (`+0.93 s`, `+28.62%`, Cliff's `δ = 0.1692`) holds under `source_video_uid` cluster bootstrap (`95% CI: [+0.87, +0.97] s`) but **crosses zero under `channel_uid` cluster bootstrap (`95% CI: [-1.06, +1.68] s`)**.
+  - Human dual-annotator validation (`human_validation_template_200.csv`) remains intentionally **empty / pending**.
 
 ## Preprints Included (`papers/`)
 1. **ShortVideoMeta-58K** (`paper1_shortvideometa_58k.pdf`) — Anonymized metadata analysis of **58,714 clips** (57.15 hrs, 30 fps), **3,153 BGM tempo tracks**, **1,560 action hooks**, **455 aesthetic purity audits**, and **46,375 automated purge records**.
