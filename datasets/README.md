@@ -51,7 +51,7 @@ configs:
   - config_name: llm_gateway_usage
     data_files:
       - split: train
-        path: llm_gateway_usage_anonymized.csv
+        path: https://raw.githubusercontent.com/davicales/shortvideometa-58k/main/datasets/llm_gateway_usage_anonymized.csv
   - config_name: gateway_outcomes
     data_files:
       - split: train
@@ -66,19 +66,20 @@ configs:
         path: human_validation_template_200.csv
 ---
 
-# ShortVideoMeta-58K & Cross-Platform Wrapper Provenance Benchmark
+# ShortVideoMeta-58K & Wrapper Provenance Benchmark
 
-Strictly anonymized, **zero-media** multimodal metadata dataset suite by **Hieu Nguyen** ([ORCID: `0009-0002-1370-0658`](https://orcid.org/0009-0002-1370-0658)).
+Anonymized, **zero-media** multimodal metadata tables released by **Hieu Nguyen** ([ORCID: `0009-0002-1370-0658`](https://orcid.org/0009-0002-1370-0658)).
 
-- **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25677568`](https://doi.org/10.5281/zenodo.25677568) (Concept: [`10.5281/zenodo.25677567`](https://doi.org/10.5281/zenodo.25677567))
-- **GitHub (Code, Scripts, 3 Preprint PDFs):** https://github.com/davicales/shortvideometa-58k
-- **Companion Python CLI (`svpk v0.2.0`, MIT, JOSS draft):** https://github.com/davicales/short-video-provenance-kit
+- **Zenodo DOI (`v1.0.0`, frozen):** [`10.5281/zenodo.25677568`](https://doi.org/10.5281/zenodo.25677568) (Concept: [`10.5281/zenodo.25677567`](https://doi.org/10.5281/zenodo.25677567))
+- **GitHub (scripts, audit JSON, 3 PDF reports):** https://github.com/davicales/shortvideometa-58k
+- **CLI toolkit (`svpk v0.2.0`, MIT):** https://github.com/davicales/short-video-provenance-kit
+- **Bounded-loop eval library (`bounded-eval v0.1.0`, MIT):** https://github.com/davicales/bounded-eval
 - **Live ZeroGPU Demo:** https://huggingface.co/spaces/cetha/short-video-provenance-auditor
 
-## Included Preprints
-1. *ShortVideoMeta-58K* — 58,714 clips (57.15 hrs, 30 fps), 46,375 purge records, 3,153 BGM tracks, 1,560 action hooks, 455 aesthetic purity audits.
-2. *Wrapper Contamination & Mirror-Flip dHash Blindness* — 1,933 moderated specimens, 51 unframe recipes (~40% non-content framing), 353 multi-offset 64-bit `dHash` fingerprints.
-3. *Empirical Baselines, Hash Attack Robustness & Fail-Closed Reliability* (`v1.1.0`) — 5-fold stratified CV baselines (`N=58,714`, Macro-F1 `0.5656 → 0.9745`), 6-attack hash benchmark (`dHash`/`pHash` vs dual-orientation `*_flip`: ROC-AUC `0.443 → 1.000`), and operational logs (`669` LLM/Vision calls, `3,426` browser tasks, `518` preflight events).
+## Included Reports
+1. *ShortVideoMeta-58K*: 58,714 clips (57.15 hrs, 30 fps) from 16,900 source videos, 46,375 purge records, 3,153 BGM tracks, 1,560 action hooks, 455 aesthetic purity audits.
+2. *Wrapper Contamination & Mirror-Flip dHash Blindness*: 1,933 moderated specimens, 51 unframe recipes (~40% non-content framing), 353 multi-offset 64-bit `dHash` fingerprints.
+3. *Empirical Baselines & Reliability Logs* (`v1.1.0`, audited `2027-01-01`): 6-attack synthetic hash benchmark (dual-orientation `*_flip` reaches mirror-flip ROC-AUC `1.000`) and operational counts (`669` calls, `3,426` tasks, `518` preflight checks). Naive clip-level CV numbers for `rescue_action` are superseded by the leakage audit below.
 
 ## Quick Load
 ```python
@@ -87,15 +88,14 @@ ds = load_dataset("cetha/shortvideometa-58k", "zen_audit", split="train")
 print(len(ds), ds[0])
 ```
 
-## Privacy, Legal Scope & Datasheet Notes
-- **License Scope Clarification:** **CC-BY-4.0** applies **solely** to the derived, strictly anonymized metadata tables, computed features, annotations, and original manuscripts in this dataset suite. It grants **no** license or rights to any original third-party video files, audio tracks, frames, thumbnails, or platform content (none of which are distributed). **MIT** applies to accompanying scripts and demo code.
-- **Zero-Media Guarantee:** Zero video pixels, zero audio tracks, zero raw OCR strings, zero URLs/paths/emails. All IDs are truncated salted SHA-256 pseudonyms verified fail-closed (`0` leaks across all exported tables).
-- **Known Methodological Limitations (2027-01-01 Audit):**
-  - *Hierarchical Grouping & Leakage Audit (`results/leakage_audit_2027.json`):* Naive 5-fold stratified CV overlaps **89.04%** `source_video_uid`, **27.88%** `cluster_uid`, and **100%** `channel_uid`. Under `GroupKFold(channel_uid)`, `HistGB` metadata-only falls `0.5656 → 0.3917 ± 0.1147` (`BA: 0.5971 → 0.4221`) and `LogReg (+OCR)` falls `0.8569 → 0.7253 ± 0.0830`.
-  - *Label Circularity Proven:* A depth-3 `DecisionTree` using only 4 OCR geometry features hits **`0.9368`** Macro-F1 (`GroupKFold source_video_uid`), and `HistGB_ocr_only` (`0.9395`) slightly beats `HistGB_meta_plus_ocr` (`0.9360`) under `channel_uid` hold-out. Do **not** cite `0.9745` as independent semantic generalization.
-  - *Channel-Confounded Significance:* The `+0.93 s` (`+28.62%`, Cliff's `δ = 0.1692`) duration gap holds under `source_video_uid` cluster bootstrap (`95% CI: [+0.87, +0.97] s`) but **crosses zero under `channel_uid` cluster bootstrap (`95% CI: [-1.06, +1.68] s`)**.
-  - *Human Gold Set Status:* `human_validation_template_200.csv` is intentionally **empty** (unlabelled). Inter-annotator agreement (Cohen's κ / Krippendorff's α) with two independent human annotators is pending.
-  - *Operational Logs Notice:* `preflight_events` now loads `preflight_pipeline_events_agg_v1_2.csv` (strictly generic pipeline stages; preserves `PREFLIGHT` = `456 + 62 = 518`). Future releases will include a manual TP/FP/FN/TN audit of intercepted preflight events.
+## Privacy, License Scope & Known Limitations
+- **License scope:** **CC-BY-4.0** applies **solely** to the derived anonymized metadata tables, annotations, and original PDF reports. It grants no rights to any third-party video, audio, frame, thumbnail, or platform assets (none are distributed). Companion code is **MIT**.
+- **Zero-media guarantee:** No pixels, audio tracks, raw OCR text, URLs, local paths, or emails. All IDs are truncated salted SHA-256 hashes (`0` leaks detected across exported tables).
+- **Group leakage (`results/leakage_audit_2027.json`):** Random 5-fold CV overlaps **89.04%** `source_video_uid`, **27.88%** `cluster_uid`, and **100%** `channel_uid`. Under `GroupKFold(channel_uid)`, metadata-only `HistGB` drops `0.5656 -> 0.3917 ± 0.1147` (`BA: 0.5971 -> 0.4221`) and `LogReg (+OCR)` drops `0.8569 -> 0.7253 ± 0.0830`.
+- **Label circularity:** A depth-3 `DecisionTree` on the 4 OCR geometry columns hits **`0.9368`** Macro-F1 (`GroupKFold source_video_uid`). Under channel hold-out, OCR-only `HistGB` (`0.9395`) slightly beats full features (`0.9360`). Do not cite `0.9745` as independent semantic generalization.
+- **Channel confounding:** The `+0.93 s` (`+28.62%`, Cliff's `δ = 0.1692`) duration gap holds under `source_video_uid` cluster bootstrap (`95% CI: [+0.87, +0.97] s`), but crosses zero under `channel_uid` cluster bootstrap (`95% CI: [-1.06, +1.68] s`).
+- **Human Gold Set pending:** `human_validation_template_200.csv` is intentionally empty. Dual-annotator Cohen's κ / Krippendorff's α validation has not been run yet.
+- **Preflight CSV (`v1.2`):** `preflight_events` points to `preflight_pipeline_events_agg_v1_2.csv` (generic stage names only; `PREFLIGHT = 456 + 62 = 518` preserved).
 
 ## Citation
 ```bibtex
@@ -103,7 +103,7 @@ print(len(ds), ds[0])
   author    = {Nguyen, Hieu},
   title     = {ShortVideoMeta-58K \& Cross-Platform Wrapper Provenance Benchmark},
   year      = {2026},
-  version   = {1.1.0},
+  version   = {1.2.0},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25677568},
   url       = {https://doi.org/10.5281/zenodo.25677568}

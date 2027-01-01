@@ -1,55 +1,49 @@
-# ShortVideoMeta-58K & Cross-Platform Wrapper Provenance Benchmark
+# ShortVideoMeta-58K & Wrapper Provenance Benchmark
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25677568.svg)](https://doi.org/10.5281/zenodo.25677568)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--1370--0658-A6CE39)](https://orcid.org/0009-0002-1370-0658)
 [![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSE)
 
-Open, strictly anonymized research datasets, reproducible analysis scripts, publication-grade figures, and preprint PDFs for studying short-form video curation, overlay/watermark localization, wrapper contamination, and flip-resistant perceptual hashing.
+Anonymized, zero-media research tables, analysis scripts, 9 figures, and 3 PDF reports covering short-form video overlays, wrapper framing, perceptual hashing, and pipeline failure logs.
 
-- **Version DOI (`v1.0.0`):** `10.5281/zenodo.25677568` (https://doi.org/10.5281/zenodo.25677568)
+- **Version DOI (`v1.0.0`, frozen snapshot):** `10.5281/zenodo.25677568` (https://doi.org/10.5281/zenodo.25677568)
 - **Concept DOI (all versions):** `10.5281/zenodo.25677567` (https://doi.org/10.5281/zenodo.25677567)
-- **Author:** Hieu Nguyen — [ORCID: `0009-0002-1370-0658`](https://orcid.org/0009-0002-1370-0658)
-- **Companion CLI:** [short-video-provenance-kit](https://github.com/davicales/short-video-provenance-kit)
+- **Author:** Hieu Nguyen ([ORCID: `0009-0002-1370-0658`](https://orcid.org/0009-0002-1370-0658))
+- **Companion code:** [`short-video-provenance-kit`](https://github.com/davicales/short-video-provenance-kit) (`svpk`, MIT) and [`bounded-eval`](https://github.com/davicales/bounded-eval) (MIT)
+- **Hugging Face:** [Dataset](https://huggingface.co/datasets/cetha/shortvideometa-58k) | [Demo Space](https://huggingface.co/spaces/cetha/short-video-provenance-auditor)
 
-## Privacy, Legal Scope & Methodological Notice
-- **Zero raw media:** No video files, audio tracks, thumbnails, or frames are distributed.
-- **Zero PII / identifiers:** All clip, channel, video, cluster, BGM, and hook IDs are truncated salted SHA-256 pseudonyms.
-- **Fail-closed leak check:** Verified `0` URLs, `0` Windows paths, `0` emails, and `0` cloud-storage references across all 8 exported tables (`results/computed_metrics.json`).
-- **License scope:** **CC-BY-4.0** applies **solely** to the derived anonymized metadata tables, annotations, and original preprint manuscripts — it grants **no** rights to any original third-party media (none distributed). Scripts & Hugging Face Space demo are under **MIT**.
-- **2027-01-01 Audit Summary (`results/leakage_audit_2027.json`):**
-  - Naive 5-fold `StratifiedKFold` overlaps **89.04%** `source_video_uid`, **27.88%** `cluster_uid`, and **100%** `channel_uid`.
-  - Under `GroupKFold(channel_uid)`, `HistGB` metadata-only drops `0.5656 → 0.3917 ± 0.1147` (`BA: 0.5971 → 0.4221`), `LogReg (+OCR)` drops `0.8569 → 0.7253 ± 0.0830`, and OCR-only `HistGB` (`0.9395`) slightly outperforms full features (`0.9360`), while a depth-3 `DecisionTree` on OCR features alone achieves `0.9368` — confirming strong label circularity.
-  - Paper 1 duration gap (`+0.93 s`, `+28.62%`, Cliff's `δ = 0.1692`) holds under `source_video_uid` cluster bootstrap (`95% CI: [+0.87, +0.97] s`) but **crosses zero under `channel_uid` cluster bootstrap (`95% CI: [-1.06, +1.68] s`)**.
-  - Human dual-annotator validation (`human_validation_template_200.csv`) remains intentionally **empty / pending**.
+## 2027-01-01 Audit Corrections (`results/leakage_audit_2027.json`)
+After reviewing the initial `v1.0.0` / `v1.1.0` reports, two early headline numbers were retracted or narrowed:
 
-## Preprints Included (`papers/`)
-1. **ShortVideoMeta-58K** (`paper1_shortvideometa_58k.pdf`) — Anonymized metadata analysis of **58,714 clips** (57.15 hrs, 30 fps), **3,153 BGM tempo tracks**, **1,560 action hooks**, **455 aesthetic purity audits**, and **46,375 automated purge records**.
-   - Key result: text-free clips are **28.6% longer** (median `4.18s` vs `3.25s`, Mann–Whitney *p* = `6.44e-275`).
-   - Key result: OCR overlays (`n=34,290`) cover median `1.87%` frame area (mean `3.38%`) and concentrate at median `center_y = 0.8913`, making **78.47%** of clips salvageable.
-2. **Wrapper Contamination & Mirror-Flip dHash Blindness** (`paper2_wrapper_taxonomy.pdf`) — Empirical study of **1,933 moderated specimens**, **51 unframing recipes**, and **353 64-bit dHash vectors**.
-   - Key result: median active content area after unframing is **57.9%** (~40% decorative wrapper framing).
-   - Key result: horizontal mirror-flip yields median Hamming distance **30.0 / 64 bits** against unflipped dHash.
-3. **Empirical Baselines, Hash Attack Robustness & Fail-Closed Reliability** (`paper3_benchmarks_and_reliability.pdf`, `v1.1.0`) — 5-fold stratified CV baselines (`N=58,714`, Macro-F1 `0.5656 → 0.9745`), synthetic 6-attack hash robustness benchmark (`dHash`/`pHash` vs dual-orientation `*_flip`: ROC-AUC `0.443 → 1.000` on mirror flip), and anonymized reliability logs (`669` LLM/Vision calls, `3,426` browser tasks, `518` preflight events).
+1. **Group leakage in naive splits:** In random 5-fold `StratifiedKFold`, test clips overlapped **89.04%** of `source_video_uid`, **27.88%** of `cluster_uid`, and **100%** of `channel_uid` with train. Under `GroupKFold(channel_uid)`, metadata-only `HistGB` drops `0.5656 -> 0.3917 ± 0.1147` (`BA: 0.5971 -> 0.4221`) and `LogReg (+OCR)` drops `0.8569 -> 0.7253 ± 0.0830`.
+2. **Label circularity:** A depth-3 `DecisionTree` on the 4 OCR geometry columns alone hits **`0.9368`** Macro-F1 (`GroupKFold source_video_uid`). Under channel hold-out, OCR-only `HistGB` (`0.9395`) slightly beats full features (`0.9360`). The earlier `0.9745` score recovers rule-based triage thresholds rather than independent semantic generalization.
+3. **Channel-confounded duration gap:** Paper 1 reported `+0.93 s` (`+28.62%`, Cliff's `δ = 0.1692`) between text-free and text-overlay clips. Source-video cluster bootstrap (`1,000` draws) keeps the CI positive (`[+0.87, +0.97] s`), **but channel-level cluster bootstrap crosses zero (`[-1.06, +1.68] s`)**.
+4. **Human validation pending:** `datasets/human_validation_template_200.csv` is intentionally empty. No LLM-generated labels are substituted for human ground truth.
 
-## Hugging Face Assets
-- **Dataset:** https://huggingface.co/datasets/cetha/shortvideometa-58k
-- **Live ZeroGPU Demo:** https://huggingface.co/spaces/cetha/short-video-provenance-auditor
+## Privacy & License Scope
+- **Zero raw media:** No video files, audio tracks, thumbnails, or frames are included.
+- **Pseudonymized IDs:** All clip, channel, video, cluster, BGM, and hook IDs are truncated salted SHA-256 hashes. Automated scan verified `0` URLs, `0` local Windows paths, `0` emails, and `0` cloud-storage references across exported tables (`results/computed_metrics.json`).
+- **License scope:** **CC-BY-4.0** applies **only** to the derived anonymized metadata tables, annotations, and original PDF reports. It grants no rights to any third-party video, audio, or platform assets (none are stored or redistributed). Code and scripts are licensed under **MIT**.
+- **Sanitized preflight logs (`v1.2`):** `datasets/preflight_pipeline_events_agg_v1_2.csv` removes internal stage labels while preserving `PREFLIGHT = 456 + 62 = 518` total events.
 
-## Repository Structure
+## Reports (`papers/`)
+1. **ShortVideoMeta-58K** (`paper1_shortvideometa_58k.pdf`): Metadata analysis of **58,714 clips** (57.15 hrs, 30 fps) from 16,900 source videos, **3,153 BGM tempo tracks**, **1,560 action hooks**, **455 aesthetic purity audits**, and **46,375 purge records**. *(See channel-level bootstrap caveat above for the duration gap.)*
+2. **Wrapper Contamination & Mirror-Flip dHash Blindness** (`paper2_wrapper_taxonomy.pdf`): Audit of **1,933 moderated specimens**, **51 unframing recipes** (median active content area **57.9%**), and **353 64-bit `dHash` vectors** (mirror flip median Hamming distance **30.0 / 64 bits**).
+3. **Empirical Baselines, Hash Attack Benchmark & Reliability Logs** (`paper3_benchmarks_and_reliability.pdf`, `v1.1.0`): Baseline CV suite *(superseded for `rescue_action` by `results/leakage_audit_2027.json`)*, 6-attack synthetic hash benchmark (dual-orientation `*_flip` restores mirror-flip ROC-AUC to `1.000`), and anonymized logs (`669` LLM/Vision calls, `3,426` task outcomes, `518` preflight checks).
+
+## Repository Layout
 ```text
-research_publications/
-├── datasets/                  # Anonymized Parquet & CSV tables (0 privacy leaks)
-├── figures/                   # 6 publication-grade 300-DPI PNG + vector PDF figures
-├── papers/                    # HTML sources + compiled A4 preprint PDFs
+shortvideometa-58k/
+├── datasets/                  # Anonymized Parquet & CSV tables (incl. v1.2 preflight CSV)
+├── figures/                   # 9 PNG (300 DPI) + vector PDF figures
+├── papers/                    # HTML sources + A4 PDF reports
 ├── results/
-│   └── computed_metrics.json  # Exact reproducible statistics + privacy audit report
-├── scripts/
-│   ├── build_research_artifacts.py
-│   └── render_preprints_pdf.py
-├── hf_space/                  # Gradio companion app (ZeroGPU-ready)
-│   ├── app.py
-│   └── requirements.txt
-├── APPLICATION_DRAFTS.md      # Grant/credit application drafts (TRC, Templar, Inference.net, Exa, Anthropic, OpenAI)
+│   ├── computed_metrics.json
+│   ├── baselines_and_reliability.json
+│   └── leakage_audit_2027.json
+├── scripts/                   # Reproduction & PDF build scripts
+├── hf_space/                  # Gradio ZeroGPU demo source
+├── OUTREACH_TEMPLATES.md
 ├── CITATION.cff
 └── LICENSE
 ```
@@ -57,13 +51,6 @@ research_publications/
 ## Quick Reproduction
 ```bash
 python scripts/build_research_artifacts.py
+python scripts/run_baselines_and_paper3.py
 python scripts/render_preprints_pdf.py
 ```
-
-## Companion Publishing Checklist
-1. Register **ORCID** (`orcid.org/register`) and fill `<Author Name>` + ORCID in `CITATION.cff`, `LICENSE`, and both `papers/*.html`, then re-run `scripts/render_preprints_pdf.py`.
-2. Create a public GitHub repo (e.g. `shortvideometa-58k`), push this folder, and create release `v1.0.0`.
-3. Sign in to **Zenodo** (linked to ORCID & GitHub), archive release `v1.0.0` + both PDFs to receive a free **DOI** (auto-syncs to ORCID Works).
-4. Add the Zenodo DOI manually to **Google Scholar** (`My profile` → `+`).
-5. Push `hf_space/` to a public **Hugging Face Space** and `datasets/` to a **Hugging Face Dataset** card.
-6. Apply to independent-friendly programs using `APPLICATION_DRAFTS.md`.
