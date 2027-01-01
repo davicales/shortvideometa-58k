@@ -19,6 +19,7 @@ After reviewing the initial `v1.0.0` / `v1.1.0` reports, two early headline numb
 2. **Label circularity:** A depth-3 `DecisionTree` on the 4 OCR geometry columns alone hits **`0.9368`** Macro-F1 (`GroupKFold source_video_uid`). Under channel hold-out, OCR-only `HistGB` (`0.9395`) slightly beats full features (`0.9360`). The earlier `0.9745` score recovers rule-based triage thresholds rather than independent semantic generalization.
 3. **Channel-confounded duration gap:** Paper 1 reported `+0.93 s` (`+28.62%`, Cliff's `δ = 0.1692`) between text-free and text-overlay clips. Source-video cluster bootstrap (`1,000` draws) keeps the CI positive (`[+0.87, +0.97] s`), **but channel-level cluster bootstrap crosses zero (`[-1.06, +1.68] s`)**.
 4. **Human validation pending:** `datasets/human_validation_template_200.csv` is intentionally empty. No LLM-generated labels are substituted for human ground truth.
+5. **Automated CI verification (`.github/workflows/ci.yml`):** Every push runs `scripts/verify_dataset_integrity.py`, checking `n_clips=58,714`, `n_source_videos=16,841`, `PREFLIGHT=518` (0 sensitive stages), `0` privacy hits, `200` empty validation rows, and `dhash_50` near-duplicate counts (`353` rows, threshold `<=10/64` bits: `4` direct pairs, `0` mirror-flip-only pairs).
 
 ## Privacy & License Scope
 - **Zero raw media:** No video files, audio tracks, thumbnails, or frames are included.
@@ -27,7 +28,7 @@ After reviewing the initial `v1.0.0` / `v1.1.0` reports, two early headline numb
 - **Sanitized preflight logs (`v1.2`):** `datasets/preflight_pipeline_events_agg_v1_2.csv` removes internal stage labels while preserving `PREFLIGHT = 456 + 62 = 518` total events.
 
 ## Reports (`papers/`)
-1. **ShortVideoMeta-58K** (`paper1_shortvideometa_58k.pdf`): Metadata analysis of **58,714 clips** (57.15 hrs, 30 fps) from 16,900 source videos, **3,153 BGM tempo tracks**, **1,560 action hooks**, **455 aesthetic purity audits**, and **46,375 purge records**. *(See channel-level bootstrap caveat above for the duration gap.)*
+1. **ShortVideoMeta-58K** (`paper1_shortvideometa_58k.pdf`): Metadata analysis of **58,714 clips** (57.15 hrs, 30 fps) from **16,841** source videos across **18** channels (`47,626` clusters), **3,153 BGM tempo tracks**, **1,560 action hooks**, **455 aesthetic purity audits**, and **46,375 purge records**. *(See channel-level bootstrap caveat above for the duration gap.)*
 2. **Wrapper Contamination & Mirror-Flip dHash Blindness** (`paper2_wrapper_taxonomy.pdf`): Audit of **1,933 moderated specimens**, **51 unframing recipes** (median active content area **57.9%**), and **353 64-bit `dHash` vectors** (mirror flip median Hamming distance **30.0 / 64 bits**).
 3. **Empirical Baselines, Hash Attack Benchmark & Reliability Logs** (`paper3_benchmarks_and_reliability.pdf`, `v1.1.0`): Baseline CV suite *(superseded for `rescue_action` by `results/leakage_audit_2027.json`)*, 6-attack synthetic hash benchmark (dual-orientation `*_flip` restores mirror-flip ROC-AUC to `1.000`), and anonymized logs (`669` LLM/Vision calls, `3,426` task outcomes, `518` preflight checks).
 

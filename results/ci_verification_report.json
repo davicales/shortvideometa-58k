@@ -1,0 +1,31 @@
+{
+  "fingerprint_audit_dhash50": {
+    "total_rows": 353,
+    "valid_dhash50_rows": 353,
+    "threshold_bits": 10,
+    "direct_near_dup_pairs": 4,
+    "mirror_flip_only_near_dup_pairs": 0,
+    "mirror_flip_same_platform": 0,
+    "mirror_flip_cross_platform": 0
+  },
+  "preflight_v1_2": {
+    "rows": 15,
+    "preflight_total": 518,
+    "sensitive_stages": 0
+  },
+  "leakage_audit_check": {
+    "n_clips": 58714,
+    "n_source_videos": 16841,
+    "naive_sv_overlap": 0.8904,
+    "dt3_ocr_only_f1": 0.9368,
+    "channel_boot_ci95_sec": [
+      -1.0603,
+      1.68
+    ]
+  },
+  "privacy_scan": {
+    "files_scanned": 5,
+    "hits": 0
+  },
+  "human_template_rows": 200
+}

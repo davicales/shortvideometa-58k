@@ -77,7 +77,7 @@ Anonymized, **zero-media** multimodal metadata tables released by **Hieu Nguyen*
 - **Live ZeroGPU Demo:** https://huggingface.co/spaces/cetha/short-video-provenance-auditor
 
 ## Included Reports
-1. *ShortVideoMeta-58K*: 58,714 clips (57.15 hrs, 30 fps) from 16,900 source videos, 46,375 purge records, 3,153 BGM tracks, 1,560 action hooks, 455 aesthetic purity audits.
+1. *ShortVideoMeta-58K*: 58,714 clips (57.15 hrs, 30 fps) from 16,841 source videos (18 channels, 47,626 clusters), 46,375 purge records, 3,153 BGM tracks, 1,560 action hooks, 455 aesthetic purity audits.
 2. *Wrapper Contamination & Mirror-Flip dHash Blindness*: 1,933 moderated specimens, 51 unframe recipes (~40% non-content framing), 353 multi-offset 64-bit `dHash` fingerprints.
 3. *Empirical Baselines & Reliability Logs* (`v1.1.0`, audited `2027-01-01`): 6-attack synthetic hash benchmark (dual-orientation `*_flip` reaches mirror-flip ROC-AUC `1.000`) and operational counts (`669` calls, `3,426` tasks, `518` preflight checks). Naive clip-level CV numbers for `rescue_action` are superseded by the leakage audit below.
 
